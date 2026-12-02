@@ -168,6 +168,22 @@ details[open].lesson>summary:after,details[open].fold>summary:after{content:"－
 <div class="scroll"><table><thead><tr><th>移入量</th><th>容移後容積率</th><th>樓層</th><th>工期</th><th>營造單價</th><th>利潤率</th><th>綜合利率</th><th>代金或回饋</th><th>三項都不調</th><th>高估</th></tr></thead><tbody id="qs-rows"></tbody></table></div>
 <p class="sub" id="qs-note" style="margin-top:8px"></p>
 <details class="fold" style="margin-top:8px"><summary>建議值的依據與限制</summary><div class="in" id="qs-src" style="font-size:13px"></div></details></div>
+<div class="card" id="hc-card"><h2>古蹟、歷史建築、大稻埕：移入容積換算</h2>
+<p class="sub" style="margin-bottom:8px">依臺北市都發局常見問答「古蹟、歷史建築、公共設施保留地容積移轉的算式」（114.05.14 更新）與大稻埕歷史風貌特定專用區容積移轉作業要點第六、七點。<b>歷史建築要扣現況容積，古蹟不扣。</b>預設數字為示意（同簡報二 p.48），不是任何案件的答案。</p>
+<div class="grid">
+<label for="hc-type">送出基地類型<select id="hc-type"><option value="dd">大稻埕特定專用區</option><option value="mon">古蹟</option><option value="hist">歷史建築（保存建築）</option><option value="pub">公共設施保留地</option></select></label>
+<label for="hc-area">送出基地面積<span class="u">㎡</span><input id="hc-area" type="number" inputmode="decimal" step="any" value="50"></label>
+<label for="hc-far">送出基地基準容積率<span class="u">%</span><input id="hc-far" type="number" inputmode="decimal" step="any" value="560"></label>
+<label for="hc-built" id="hc-built-l">現況已建築容積率<span class="u">%</span><input id="hc-built" type="number" inputmode="decimal" step="any" value="140"></label>
+<label for="hc-pv" id="hc-pv-l"><span id="hc-pv-t">送出基地公告現值</span><span class="u">元/㎡</span><input id="hc-pv" type="number" inputmode="decimal" step="any" value="500000"></label>
+<label for="hc-rpv">接受基地公告現值<span class="u">元/㎡</span><input id="hc-rpv" type="number" inputmode="decimal" step="any" value="400000"></label>
+<label for="hc-rfar" id="hc-rfar-l">接受基地容積率<span class="u">%</span><input id="hc-rfar" type="number" inputmode="decimal" step="any" value="300"></label>
+<label for="hc-ratio" id="hc-ratio-l">容積市價成數<span class="u">%</span><input id="hc-ratio" type="number" inputmode="decimal" step="any" value="75"></label>
+</div>
+<ul class="plain" id="hc-out" style="margin-top:10px;font-size:14px;gap:4px"></ul>
+<p class="sub" id="hc-f" style="margin-top:6px"></p>
+</div>
+
 <details class="fold"><summary>計算過程</summary><div class="in"><p style="font-size:12px;color:var(--mut)">V＝S÷(1＋R)÷(1＋i)−(C＋M)；S＝均價×銷售坪＋車位數×車位單價；C＝營造單價×(銷售坪＋車位數×每車位坪數)；M＝C×設計費率＋S×管銷稅費率。80 條之 2：回饋＝〔總銷增加 −（營造＋設計＋融資利息＋管銷）增加〕× 比例，再除以放寬後均價換算樓地板。單位：萬元</p>
 <div class="scroll"><table><thead><tr><th></th><th>容積坪</th><th>銷售坪</th><th>總銷 S</th><th>直接成本 C</th><th>間接成本 M</th><th>土地總價 V</th><th>土地單價</th></tr></thead><tbody id="qk-steps"></tbody></table></div><p class="sub" id="qk-cmp" style="margin-top:8px"></p></div></details>
 </section>
@@ -943,4 +959,24 @@ function initCloud() {
       .then(() => out.textContent = '已存入 AI 使用紀錄。').catch(e => out.textContent = '儲存失敗：' + e.message); };
 }
 document.addEventListener('DOMContentLoaded', initCloud);
-</script></body></html>
+</script><script>
+(function(){
+  const $=id=>document.getElementById(id), v=id=>parseFloat($(id).value)||0;
+  const n=(x,d=2)=>Number(x).toLocaleString('zh-TW',{maximumFractionDigits:d});
+  const dim=(id,on)=>{ $(id).disabled=!on; $(id+'-l').style.opacity=on?1:.45; };
+  function run(){
+    const t=$('hc-type').value, A=v('hc-area'), F=v('hc-far')/100, B=v('hc-built')/100, pv=v('hc-pv'), rpv=v('hc-rpv'), RF=v('hc-rfar')/100, k=v('hc-ratio')/100;
+    dim('hc-built', t==='hist'||t==='dd'); dim('hc-rfar', t==='pub'||t==='hist'); dim('hc-ratio', t==='dd');
+    $('hc-pv-t').textContent = t==='mon' ? '毗鄰可建築土地平均公告現值' : '送出基地公告現值';
+    const r = rpv>0 ? pv/rpv : 0, out=[]; let f='';
+    if(t==='pub'){ const m=A*r*RF; out.push('移入容積：'+n(m)+' ㎡（'+n(m*0.3025)+' 坪）'); f='移入容積＝送出基地面積 ×（送出基地現值 ÷ 接受基地現值）× 接受基地容積率（容移實施辦法 §9Ⅰ）'; }
+    else if(t==='hist'){ const base=A*r*RF, ded=F>0?Math.max(1-B/F,0):0, m=base*ded; out.push('未扣現況容積前：'+n(base)+' ㎡'); out.push('扣除比率（1 − 現況 ÷ 基準）：'+n(ded*100)+'%'); out.push('<b>移入容積：'+n(m)+' ㎡（'+n(m*0.3025)+' 坪）</b>'); f='移入容積＝送出基地面積 ×（送出基地現值 ÷ 接受基地現值）× 接受基地容積率 ×（1 − 現況已建築容積 ÷ 基準容積）。歷史建築要扣現況容積（容移實施辦法 §9Ⅱ）'; }
+    else if(t==='mon'){ const mo=A*F, m=mo*r; out.push('移出容積：'+n(mo)+' ㎡（基準容積全數，不扣古蹟本身現況容積）'); out.push('<b>移入容積：'+n(m)+' ㎡（'+n(m*0.3025)+' 坪）</b>'); f='移入容積＝送出基地移出容積 ×（送出基地毗鄰可建築土地平均公告現值 ÷ 接受基地公告現值）。古蹟不扣現況容積。估價時另以虛擬比準地估容移前後地價差（簡報二 p.43–45）'; }
+    else { const mo=A*Math.max(F-B,0), m=mo*r, val=mo*pv*k; out.push('可移出容積：'+n(mo)+' ㎡（基準 − 實際保存及新建）'); out.push('移入容積：'+n(m)+' ㎡（'+n(m*0.3025)+' 坪）'); out.push('<b>容移價格：'+n(val/1e4,0)+' 萬元</b>（可移出容積 × 送出基地公告現值 × 市價成數）'); f='移入容積＝送出基地移出容積 ×（送出基地現值 ÷ 接受基地現值）（大稻埕要點第七點，不適用容移實施辦法第 9 條）。估價實務：容移價格＝可移出容積 × 送出基地公告現值 × 容積市價成數；土地本身按實際開發容積另行評估後相加'; }
+    $('hc-out').innerHTML=out.map(x=>'<li>'+x+'</li>').join(''); $('hc-f').textContent=f;
+  }
+  ['hc-type','hc-area','hc-far','hc-built','hc-pv','hc-rpv','hc-rfar','hc-ratio'].forEach(id=>{$(id).addEventListener('input',run);$(id).addEventListener('change',run);});
+  run();
+})();
+</script>
+</body></html>
