@@ -405,31 +405,31 @@ const CASES = {
   }
 };
 const clone = o => JSON.parse(JSON.stringify(o));
-/* 115-1 課程案件：nb＝雙軌範例（完整參數），g1～g7＝各組起始量體（價格與成本由各組自行推估） */
+/* 115-1 課程案件：nb＝雙軌範例（完整參數），g1～g7＝各組容移後量體（容移前／放寬前／增額前量體、價格與成本由各組自行假設推估，115.12.02 老師指示） */
 CASES.nb = { name: '範例：臺北市中山區北安段（審議會版，114.04.25）', city: 'tpe', landM2: 3442.56, inM2: 3098.29, farLegal: 225, farBef: 359.98, farAft: 449.98, legalPark: 0, wLand: 70,
   aft: {floorsUp: 29, floorsDown: 4, digRate: 69.31, bcr: 50, regArea: 9343.465901, resArea: 7535.23, resPrice: 1563104.931104, shopArea: 191.44, shopPrice: 1952236.470957, parkN: 229, parkPrice: 3499956.331878, cost: 376000, design: 3, adv: 4.5, mgmt: 4.5, tax: 1, years: 5.48, R: 21, i: 9.59, cmp: 4692000},
   bef: {floorsUp: 24, floorsDown: 3, digRate: 69.307434, bcr: 50, regArea: 7357.312712, resArea: 5984.49, resPrice: 1510987.597941, shopArea: 194.34, shopPrice: 1952234.022847, parkN: 163, parkPrice: 3600613.496933, cost: 355000, design: 3, adv: 4.5, mgmt: 4.5, tax: 1, years: 4.78, R: 20, i: 8.48, cmp: 3917000} };
 CASES.g1 = { name: "G1 新北市汐止區 住宅大基地案（價格日期 110 年）", city: 'ntpc', landM2: 47846.75, inM2: 40191.27, farLegal: 210, farBef: 315, farAft: 399, legalPark: 0, wLand: 70,
   aft: {floorsUp: 22, floorsDown: 3, digRate: 0, bcr: 50, regArea: 0, resArea: 86624.75, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 2392, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0},
-  bef: {floorsUp: 18, floorsDown: 2, digRate: 0, bcr: 50, regArea: 0, resArea: 68387.96, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 1650, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
+  bef: {floorsUp: 0, floorsDown: 0, digRate: 0, bcr: 50, regArea: 0, resArea: 0, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 0, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
 CASES.g2 = { name: "G2 臺北市大安區 SRC 住宅案（容積代金段：容移後／容移前；80 條之 2 回饋見 G6）", city: 'tpe', landM2: 3157, inM2: 3314.85, farLegal: 300, farBef: 495, farAft: 599.91, legalPark: 0, wLand: 70,
   aft: {floorsUp: 22, floorsDown: 5, digRate: 73.925, bcr: 50, regArea: 11433.09, resArea: 8596.8, resPrice: 0, shopArea: 246.79, shopPrice: 0, parkN: 249, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0},
-  bef: {floorsUp: 18, floorsDown: 4, digRate: 73.925, bcr: 50, regArea: 9466.14, resArea: 7043.5, resPrice: 0, shopArea: 253.84, shopPrice: 0, parkN: 200, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
+  bef: {floorsUp: 0, floorsDown: 0, digRate: 0, bcr: 50, regArea: 0, resArea: 0, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 0, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
 CASES.g3 = { name: "G3 臺北市北投區 住宅案（容積代金；古蹟容移 10% 不須估價，容移前後都含）", city: 'tpe', landM2: 2464.41, inM2: 1919.91, farLegal: 194.765, farBef: 214.24, farAft: 292.146, legalPark: 0, wLand: 70,
   aft: {floorsUp: 20, floorsDown: 5, digRate: 51.655, bcr: 40, regArea: 5077.93, resArea: 3506.45, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 135, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0},
-  bef: {floorsUp: 15, floorsDown: 4, digRate: 46.5, bcr: 40, regArea: 3751.98, resArea: 2571.41, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 100, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
+  bef: {floorsUp: 0, floorsDown: 0, digRate: 0, bcr: 40, regArea: 0, resArea: 0, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 0, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
 CASES.g4 = { name: "G4 新北市永和區 超高層住宅案", city: 'ntpc', landM2: 4257.54, inM2: 2203.27, farLegal: 345, farBef: 690, farAft: 741.75, legalPark: 0, wLand: 70,
   aft: {floorsUp: 36, floorsDown: 6, digRate: 61.17, bcr: 50, regArea: 18186.3, resArea: 14588.88, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 362, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0},
-  bef: {floorsUp: 34, floorsDown: 6, digRate: 59.03, bcr: 50, regArea: 17154.46, resArea: 13572.78, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 327, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
+  bef: {floorsUp: 0, floorsDown: 0, digRate: 0, bcr: 50, regArea: 0, resArea: 0, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 0, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
 CASES.g5 = { name: "G5 臺北市信義區 商住大樓案（增額後／增額前；TOD 獎勵 21.8197%＋增額容積 20%）", city: 'tpe', landM2: 3813, inM2: 5846.4, farLegal: 366.64, farBef: 566.04, farAft: 719.36, legalPark: 0, wLand: 70, feeName: '增額容積價金＋TOD 獎勵容積回饋代金', full: 1,
   aft: {floorsUp: 37, floorsDown: 6, digRate: 66.93, bcr: 40, regArea: 15491.12, resArea: 11396.03, resPrice: 0, shopArea: 1294.6, shopPrice: 0, parkN: 262, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0},
-  bef: {floorsUp: 29, floorsDown: 5, digRate: 66.93, bcr: 40, regArea: 12235.0, resArea: 8685.56, resPrice: 0, shopArea: 1305.44, shopPrice: 0, parkN: 204, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
+  bef: {floorsUp: 0, floorsDown: 0, digRate: 0, bcr: 40, regArea: 0, resArea: 0, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 0, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
 CASES.g6 = { name: "G6 臺北市大安區 SRC 住宅案（臺北市土管第 80 條之 2 容積放寬回饋：放寬後／放寬前，與 G2 同一基地；請用快算的 80 條之 2 算法）", city: 'tpe', landM2: 3157, inM2: 229.1, farLegal: 300, farBef: 592.74, farAft: 599.91, legalPark: 0, wLand: 70, feeName: '土地價差（對照用；80 條之 2 回饋請到快算）', m802: 1,
   aft: {floorsUp: 22, floorsDown: 5, digRate: 73.925, bcr: 50, regArea: 11433.09, resArea: 8596.8, resPrice: 0, shopArea: 246.79, shopPrice: 0, parkN: 249, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0},
-  bef: {floorsUp: 22, floorsDown: 5, digRate: 73.017, bcr: 50, regArea: 11314.07, resArea: 8492.35, resPrice: 0, shopArea: 246.1, shopPrice: 0, parkN: 246, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
+  bef: {floorsUp: 0, floorsDown: 0, digRate: 0, bcr: 50, regArea: 0, resArea: 0, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 0, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
 CASES.g7 = { name: "G7 新北市林口區 店住大樓案（價格日期 115 年 3 月）", city: 'ntpc', landM2: 1631.75, inM2: 978.8, farLegal: 150, farBef: 165, farAft: 225, legalPark: 0, wLand: 70,
   aft: {floorsUp: 12, floorsDown: 3, digRate: 60, bcr: 50, regArea: 2455.38, resArea: 1428.4, resPrice: 0, shopArea: 368.52, shopPrice: 0, parkN: 64, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0},
-  bef: {floorsUp: 9, floorsDown: 2, digRate: 60, bcr: 50, regArea: 1757.13, resArea: 935.84, resPrice: 0, shopArea: 381.73, shopPrice: 0, parkN: 41, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
+  bef: {floorsUp: 0, floorsDown: 0, digRate: 0, bcr: 50, regArea: 0, resArea: 0, resPrice: 0, shopArea: 0, shopPrice: 0, parkN: 0, parkPrice: 0, cost: 0, design: 0, adv: 0, mgmt: 0, tax: 0, years: 0, R: 0, i: 0, cmp: 0} };
 
 CASES.flaw1 = (() => { const c = clone(CASES.base); c.name = '待審案 A（臺北市，模擬）'; c.city = 'tpe';
   c.bef.floorsDown = 4; c.bef.digRate = 52; c.bef.R = 17; c.bef.adv = 5; c.bef.resPrice = 620000; c.legalPark = 40; return c; })();
@@ -732,7 +732,7 @@ function qkBuild() {
   $('#qk-mode').onchange = e => { const m = e.target.value; qk.mode = m; if (m !== 'x') qk.share = m === 'fee' ? 100 : 50; qkSave(); qkFill(); qkRender(); };
   $('#qk-pick').onchange = e => { const k = e.target.value; if (!k) return;
     qk = k === 'full' ? clone(QK_FULL) : k === 'tod' ? clone(QK_TOD) : k === 'e802' ? clone(QK_802) : qkFrom(k === 'cur' ? state : CASES[k]); qk.key = k === 'cur' ? '' : k; qkSave(); qkFill(); qkRender();
-    $('#qk-msg').textContent = '已帶入：' + qk.name + (qk.aft.price > 0 ? '' : (qk.ratio > 0 ? '。量體已填好，請補上價格、成本與報酬。' : '。容積已填好，請自行判斷銷坪比、價格、成本與報酬。')) + (qk.mode === '802' && qk.key ? '本案依臺北市土管第 80 條之 2 計算回饋：〔總銷增加 −（營造＋設計＋融資利息＋管銷）增加〕× 50%，不扣利潤與資本利息，再除以放寬後均價換算回饋樓地板。50% 依自治條例第 80 條之 2 第 2 項；臺北市建築基地開發許可回饋辦法第 7 條寫 70%，報告中要說明採用依據。量體以個案資料包為準。' : '') + (qk.full ? '本案為臺北市增額容積價金、TOD 獎勵容積回饋代金，以土地價差全額計算，金額性質請維持 100%，不要改選 50%。量體若與個案資料包不同，以資料包為準。' : '') + (k === 'tod' ? '提醒：新北市審查大眾運輸發展導向增額容積申請案件許可要點（115 年 5 月 14 日修正）第四點，增額容積價金＝含增額容積之基地價格－未含之基地價格，是全額；第十一點的百分之五十是價金繳入基金的分配，不是回饋比例。' : ''); };
+    $('#qk-msg').textContent = '已帶入：' + qk.name + (qk.aft.price > 0 ? '' : (qk.ratio > 0 ? (/^g[1-7]$/.test(qk.key || '') ? '。容移後銷坪比已填好；容移前（或放寬前、增額前）的量體與車位請自行假設，再補上價格、成本與報酬。' : '。量體已填好，請補上價格、成本與報酬。') : '。容積已填好，請自行判斷銷坪比、價格、成本與報酬。')) + (qk.mode === '802' && qk.key ? '本案依臺北市土管第 80 條之 2 計算回饋：〔總銷增加 −（營造＋設計＋融資利息＋管銷）增加〕× 50%，不扣利潤與資本利息，再除以放寬後均價換算回饋樓地板。50% 依自治條例第 80 條之 2 第 2 項；臺北市建築基地開發許可回饋辦法第 7 條寫 70%，報告中要說明採用依據。量體以個案資料包為準。' : '') + (qk.full ? '本案為臺北市增額容積價金、TOD 獎勵容積回饋代金，以土地價差全額計算，金額性質請維持 100%，不要改選 50%。量體若與個案資料包不同，以資料包為準。' : '') + (k === 'tod' ? '提醒：新北市審查大眾運輸發展導向增額容積申請案件許可要點（115 年 5 月 14 日修正）第四點，增額容積價金＝含增額容積之基地價格－未含之基地價格，是全額；第十一點的百分之五十是價金繳入基金的分配，不是回饋比例。' : ''); };
 }
 /* 移入量對照：以容移前為基準，依移入量推估容移後樓層、工期，再查表帶出造價、利潤率差異。QS_COST 為第四號公報（113 年 12 月適用，物價基期 113 年 11 月）鋼筋混凝土造住宅、辦公室標準表，單位千元/坪。 */
 const QS_ROWS = [3, 5, 8, 10, 13, 15, 18, 20, 25, 30, 35, 40], QS_STDB = [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4], QS_BADD = [0.3, 0.4, 0.5, 0.6];
@@ -887,12 +887,12 @@ function caseFromUrl() {
   return CASES[k] ? k : null;
 }
 function initStart() {
-  $('#case-pick').onchange = e => { const k = e.target.value; if (!k) return; reviewMode = false; $('#rv-box').hidden = true; loadCase(k); history.replaceState(null, '', '?case=' + k + location.hash); $('#start-msg').textContent = '已載入：' + CASES[k].name; };
+  $('#case-pick').onchange = e => { const k = e.target.value; if (!k) return; reviewMode = false; $('#rv-box').hidden = true; loadCase(k); history.replaceState(null, '', '?case=' + k + location.hash); $('#start-msg').textContent = '已載入：' + CASES[k].name + (/^g[1-7]$/.test(k) ? '（只帶入容移後量體；容移前、放寬前、增額前的樓層、開挖率、面積與車位請自行假設，並在參數依據表寫出依據）' : ''); };
   $('#xcode-go').onclick = () => { try { state = parseCode($('#xcode').value); hintLv = {}; save(); fillForm(); render(); if (window.renderHome) renderHome(); $('#start-msg').textContent = '匯入成功。代金與 Excel 若不同，先看「土開法權重」與比較法單價是否一致。'; }
     catch (e) { $('#start-msg').textContent = '匯入失敗：' + e.message; } };
   $('#share').onclick = async () => { const u = location.origin + location.pathname + (state.key ? '?case=' + state.key : ''); try { await navigator.clipboard.writeText(u); $('#start-msg').textContent = '已複製：' + u; } catch (e) { $('#start-msg').textContent = u; } };
   $('#pick-nb').onclick = () => { reviewMode = false; $('#rv-box').hidden = true; loadCase('nb'); $('#start-msg').textContent = '已載入：' + CASES.nb.name; };
-  $('#pick-mine').onclick = () => { const k = (who.grp || '').toLowerCase(); if (!CASES[k]) return; reviewMode = false; $('#rv-box').hidden = true; loadCase(k); history.replaceState(null, '', '?case=' + k + location.hash); $('#start-msg').textContent = '已載入：' + CASES[k].name; };
+  $('#pick-mine').onclick = () => { const k = (who.grp || '').toLowerCase(); if (!CASES[k]) return; reviewMode = false; $('#rv-box').hidden = true; loadCase(k); history.replaceState(null, '', '?case=' + k + location.hash); $('#start-msg').textContent = '已載入：' + CASES[k].name + (/^g[1-7]$/.test(k) ? '（只帶入容移後量體；容移前、放寬前、增額前的樓層、開挖率、面積與車位請自行假設，並在參數依據表寫出依據）' : ''); };
   const k = caseFromUrl(); if (k) { loadCase(k); if (!(location.hash || '').slice(1)) go('calc'); }
 }
 document.addEventListener('DOMContentLoaded', initStart);
