@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>容積代金檢核教室｜網路學堂</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /* 版面：單欄工作台，頂部分頁，手機優先；結果先於明細 */
-:root{--ink:#16282e;--mut:#5b6b70;--bg:#f4f5f3;--card:#fff;--line:#d9dedc;--teal:#2C5460;--brick:#B85042;--camel:#B0A890;--ok:#2f7d5b;--note:#a8730f;--warn:#b3392c;--tint:#e8eeee;
+:root{--ink:#1c1b18;--mut:#6e675c;--bg:#f7f4ed;--card:#fff;--line:#dfd7c8;--teal:#1c1b18;--brick:#c06a1a;--camel:#e2a24a;--ok:#2f7d5b;--note:#a8730f;--warn:#b23a3a;--tint:#f1ebdf;--acc:#c06a1a;--bef:#5f7bc0;--aft:#2a8c5c;--code:#1c1b18;--codet:#f3efe6;
 --body:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--disp:"Noto Serif TC","Microsoft JhengHei",serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6ecec;--mut:#9fb0b4;--bg:#101a1d;--card:#182428;--line:#2c3c41;--teal:#7fb4c2;--brick:#e08a7d;--camel:#c9c1a8;--ok:#6fc49b;--note:#e0b458;--warn:#ef8377;--tint:#1f3035;color-scheme:dark}}
-:root[data-theme="dark"]{--ink:#e6ecec;--mut:#9fb0b4;--bg:#101a1d;--card:#182428;--line:#2c3c41;--teal:#7fb4c2;--brick:#e08a7d;--camel:#c9c1a8;--ok:#6fc49b;--note:#e0b458;--warn:#ef8377;--tint:#1f3035;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ece6da;--mut:#a9a193;--bg:#17150f;--card:#221f19;--line:#3a352c;--teal:#ece6da;--brick:#e2913f;--camel:#d9b16a;--ok:#6fc49b;--note:#e0b458;--warn:#ef8377;--tint:#2b271f;--acc:#e2913f;--bef:#8ea6e0;--aft:#5cc292;--code:#0f0e0a;--codet:#ece6da;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#ece6da;--mut:#a9a193;--bg:#17150f;--card:#221f19;--line:#3a352c;--teal:#ece6da;--brick:#e2913f;--camel:#d9b16a;--ok:#6fc49b;--note:#e0b458;--warn:#ef8377;--tint:#2b271f;--acc:#e2913f;--bef:#8ea6e0;--aft:#5cc292;--code:#0f0e0a;--codet:#ece6da;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--body);font-variant-numeric:tabular-nums}
 header{background:var(--teal);color:var(--bg);padding:14px 16px 6px}
@@ -98,11 +98,95 @@ details[open].lesson>summary:after,details[open].fold>summary:after{content:"－
 .adv{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .adv button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px var(--body);padding:12px;border-radius:10px;cursor:pointer}.adv b{display:block}.adv span{font-size:13px;color:var(--mut)}
 @media (max-width:560px){body{font-size:16px}.steps3{grid-template-columns:1fr}.step{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px}.step em{margin:0 0 0 auto}.pair{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}main{padding:12px}}
+
+/* ===== 115.12.02 介面改版：比照公開自學站「容積代金學堂」（米紙底、粗宋體標題、橘色重點、容移前藍／容移後綠） ===== */
+body{line-height:1.65;-webkit-font-smoothing:antialiased}
+header{background:var(--bg);color:var(--ink);padding:16px 16px 10px;border-bottom:0}
+header .top{max-width:860px;margin:0 auto}
+header p{max-width:860px;margin:4px auto 0;color:var(--mut);opacity:1}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{flex:none;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--camel));display:grid;place-items:center;box-shadow:0 4px 12px rgba(192,106,26,.25)}
+.logo svg{width:24px;height:24px}
+header h1{font:900 21px/1.25 var(--disp);letter-spacing:.02em}
+.chipbtn{border-color:var(--line);background:var(--card);color:var(--ink);opacity:1}
+nav{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);border-bottom:1px solid var(--line);padding:0 10px;justify-content:safe center}
+.tab{border-radius:0;opacity:1;color:var(--mut);padding:12px 11px 10px;border-bottom:2px solid transparent}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:transparent;color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
+.tab i{font-style:normal;font:500 10px var(--body);color:var(--mut);margin-right:3px;letter-spacing:.02em}
+main{gap:18px;padding:20px 16px}
+.card{border-radius:16px;padding:18px;box-shadow:0 2px 0 rgba(40,30,20,.03)}
+h2{font:700 18px/1.35 var(--disp);letter-spacing:.02em;margin:0 0 10px;text-wrap:balance}
+h4{color:var(--acc)}
+.hint b{color:var(--acc)}
+.kicker{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--acc);margin-bottom:2px}
+.btn{border-radius:999px;padding:9px 16px}
+.mini{border-radius:999px}
+.kpi{border-radius:14px}
+.chk{border-radius:12px}
+details.lesson,details.fold{border-radius:16px}
+.step{border-radius:16px;border-top-width:4px;border-top-color:var(--bef)}
+.step:nth-child(2){border-top-color:var(--acc)}.step:nth-child(3){border-top-color:var(--aft)}
+.step em{color:var(--acc)}
+.step b{font:900 20px var(--disp)}
+.adv button{border-radius:14px}
+.lesson .no{font-family:var(--disp)}
+footer{border-top:1px solid var(--line);padding-top:14px}
+/* 公式條（深底等寬字） */
+.fbar{background:var(--code);color:var(--codet);border-radius:14px;padding:14px 16px;font:500 15px/1.7 var(--body);margin:12px 0}
+.fbar .b{color:#8fb0f0}.fbar .a{color:#7fd3a6}.fbar .o{color:#f0b15c}.fbar small{display:block;font-size:12px;opacity:.75;margin-top:4px}
+/* 情境卡（左邊色條） */
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scen>div{border:1px solid var(--line);border-left:5px solid var(--bef);border-radius:12px;padding:12px;background:var(--card)}
+.scen>div.aft{border-left-color:var(--aft)}
+.tagc{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--tint);color:var(--mut)}
+.tagc.bef{color:var(--bef);background:color-mix(in srgb,var(--bef) 14%,transparent)}.tagc.aft{color:var(--aft);background:color-mix(in srgb,var(--aft) 14%,transparent)}.tagc.fee{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.scen b{display:block;margin:6px 0 2px}.scen p{font-size:13px;color:var(--mut)}
+/* 圖解 */
+.fig{display:block;width:100%;height:auto;max-width:640px;margin:6px auto 2px}
+.fig text{font-family:var(--body);fill:var(--ink)}
+.fig .mut{fill:var(--mut)}
+.figcap{font-size:12px;color:var(--mut);text-align:center;margin-bottom:6px}
+/* 流程箭頭鏈 */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:10px 0}
+.flow>div{flex:1 1 120px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:var(--card);position:relative}
+.flow>div b{display:block;font-size:14px}.flow>div span{font-size:12px;color:var(--mut)}
+.flow>div .k{display:block;font:700 11px var(--body);letter-spacing:.08em;color:var(--acc)}
+.flow>div.end{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.flow>i{flex:none;align-self:center;font-style:normal;color:var(--mut);font-size:16px}
+/* 代金類型圖例 */
+.tgroup{margin-top:14px}
+.tgroup>p.k{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.tgroup>p.k:after{content:"";flex:1;height:1px;background:var(--line)}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ty{border:1px solid var(--line);border-top:4px solid var(--c,var(--acc));border-radius:14px;padding:14px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.ty .hd{display:flex;gap:10px;align-items:center}
+.ty .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c,var(--acc));background:color-mix(in srgb,var(--c,var(--acc)) 12%,transparent)}
+.ty .ico svg{width:28px;height:28px}
+.ty h3{font:700 16px/1.3 var(--disp);margin:0}.ty h3 small{display:block;font:400 12px var(--body);color:var(--mut);margin-top:2px}
+.ty p{font-size:13px;color:var(--mut)}
+.ty .fx{font-size:13px;background:var(--tint);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.ty .fx b{color:var(--c,var(--acc))}
+.ty .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.ty .meta span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut)}
+.ty .meta span.pct{border-color:var(--c,var(--acc));color:var(--c,var(--acc));font-weight:700}
+.ty .go{align-self:flex-start;border:0;background:none;color:var(--c,var(--acc));font:500 13px var(--body);padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.t-fee{--c:#c06a1a}.t-inc{--c:#7a5bb5}.t-tod{--c:#2f7fa3}.t-802{--c:#a8730f}.t-mon{--c:#9a3d2e}.t-hist{--c:#5d7a3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .t-fee{--c:#e2913f}:root:not([data-theme="light"]) .t-inc{--c:#ad93e6}:root:not([data-theme="light"]) .t-tod{--c:#6fbadb}:root:not([data-theme="light"]) .t-802{--c:#e0b458}:root:not([data-theme="light"]) .t-mon{--c:#e0897a}:root:not([data-theme="light"]) .t-hist{--c:#9cc46e}}
+:root[data-theme="dark"] .t-fee{--c:#e2913f}:root[data-theme="dark"] .t-inc{--c:#ad93e6}:root[data-theme="dark"] .t-tod{--c:#6fbadb}:root[data-theme="dark"] .t-802{--c:#e0b458}:root[data-theme="dark"] .t-mon{--c:#e0897a}:root[data-theme="dark"] .t-hist{--c:#9cc46e}
+.tmini{display:flex;flex-wrap:wrap;gap:8px}
+.tmini button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px 5px 6px;font:500 13px var(--body);cursor:pointer}
+.tmini button i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.tmini button i svg{width:16px;height:16px}
+.cmp td,.cmp th{white-space:normal;text-align:left;vertical-align:top}
+.cmp td:first-child{white-space:nowrap;font-weight:700}
+.only-m{display:none}
+@media (max-width:560px){.flow.chk5>div{flex-basis:calc(50% - 3px)}.flow.chk5>div.end{flex-basis:100%}.only-d{display:none}.only-m{display:flex}.types{grid-template-columns:1fr}.scen{grid-template-columns:1fr}.flow>i{transform:rotate(90deg);width:100%;text-align:center;margin:-2px 0}.flow>div{flex-basis:100%}header h1{font-size:19px}.logo{width:36px;height:36px}}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><h1>容積代金檢核教室</h1><button class="chipbtn" id="who-chip" type="button"></button></div>
+<div class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><rect x="5" y="12" width="5" height="9"/><rect x="13" y="5" width="6" height="16"/><path d="M15.5 9h1M15.5 13h1M15.5 17h1"/></svg></span><h1>容積代金檢核教室</h1></div><button class="chipbtn" id="who-chip" type="button"></button></div>
 <p>政大地政「都市更新與容積代金估價實務」115-1　網路學堂 · 測驗 · 試算檢核</p>
 </header>
 <nav role="tablist">
@@ -123,6 +207,7 @@ details[open].lesson>summary:after,details[open].fold>summary:after{content:"－
 <button class="step" type="button" data-go="quiz"><b>2 測</b><span>14 題判斷題，答完馬上看解析</span><em id="pg-quiz"></em></button>
 <button class="step" type="button" data-go="calc"><b>3 算</b><span>載入本組案件，看檢核燈號</span><em id="pg-case"></em></button>
 </div></div>
+<div class="card"><span class="kicker">圖解</span><h2>六種代金，一張圖認清楚</h2><p class="sub" style="margin-bottom:10px">先分清楚是哪一種，才知道用哪個公式、價差拿多少。點一下看圖例。</p><div class="tmini"><button type="button" class="t-fee" data-jump="ty-fee"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 28h28"/><rect x="4" y="19" width="7" height="9"/><rect x="20" y="9" width="8" height="19"/><path d="M7.5 15c1.5-6 7-8.5 11-6.5"/><path d="M16 6.5l3 2-1.8 3"/></svg></i>一般代金</button><button type="button" class="t-inc" data-jump="ty-inc"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 28h28"/><rect x="10" y="13" width="12" height="15"/><path d="M14 18h4M14 23h4"/><path d="M16 3v7M12.5 6.5h7"/></svg></i>臺北增額</button><button type="button" class="t-tod" data-jump="ty-tod"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 28h28"/><rect x="3" y="13" width="12" height="11" rx="3"/><path d="M3 19h12M6 24l-2 4M12 24l2 4"/><rect x="19" y="5" width="9" height="23"/><path d="M22 10h3M22 15h3M22 20h3"/></svg></i>TOD</button><button type="button" class="t-802" data-jump="ty-802"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 28h28"/><rect x="4" y="10" width="12" height="18"/><path d="M8 15h4M8 20h4"/><path d="M28 16a6 6 0 0 0-9.5-4.5"/><path d="M18 7.5v4h4"/><path d="M21 20h6M24 17v6" opacity=".9"/></svg></i>80 條之 2</button><button type="button" class="t-mon" data-jump="ty-mon"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 16 5l12 6.5z"/><path d="M7 12v12M12.5 12v12M19.5 12v12M25 12v12"/><path d="M4 24.5h24M2.5 28h27"/></svg></i>古蹟</button><button type="button" class="t-hist" data-jump="ty-hist"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 28h27"/><path d="M5 28V11h22v17"/><path d="M4 11l2.5-4.5h19L28 11"/><path d="M9 28v-5.5a3 3 0 0 1 6 0V28M17 28v-5.5a3 3 0 0 1 6 0V28"/><path d="M9 15h4M19 15h4"/></svg></i>歷史建築</button></div></div>
 <div class="card" id="who"><h2>先填學號與組別</h2><p class="sub" style="margin-bottom:8px">填了才會記錄測驗與審查演練的結果。資料存在這台裝置，下次打開不必重填。</p>
 <div class="grid"><label for="who-sid">學號<input id="who-sid" type="text" inputmode="text" autocomplete="off" maxlength="12" placeholder="例：112207001"></label><label for="who-grp">組別<select id="who-grp"><option value="">請選擇</option><option value="G1">第一組（G1）</option><option value="G2">第二組（G2）</option><option value="G3">第三組（G3）</option><option value="G4">第四組（G4）</option><option value="G5">第五組（G5）</option><option value="G6">第六組（G6）</option><option value="G7">第七組（G7）</option></select></label></div><p id="who-msg" style="font-size:12px;color:var(--mut);margin-top:6px"></p></div>
 <div class="card"><h2>建議進度</h2><div class="pbar"><i id="task-bar" style="width:0"></i></div><ul class="tasks" id="tasks"></ul></div>
@@ -142,6 +227,65 @@ details[open].lesson>summary:after,details[open].fold>summary:after{content:"－
 
 <section id="learn" hidden>
 <div class="card"><h2>網路學堂</h2><p class="sub">對應簡報二。每堂看完按「我看懂了」，再做該堂的題目。</p><div class="pbar"><i id="learn-bar" style="width:0"></i></div><p class="sub" id="learn-sum"></p></div>
+<div class="card" id="concept"><span class="kicker">圖解 1</span><h2>同一基地、兩套情境、一個差額</h2>
+<svg class="fig" viewBox="0 0 420 300" style="max-width:520px" role="img" aria-label="同一基地兩個情境：容移前較矮、容移後多出移入容積樓層，兩者土地價格的差額就是代金">
+<line x1="10" y1="236" x2="410" y2="236" style="stroke:var(--line);stroke-width:2"/>
+<g style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef);stroke-width:1.5"><rect x="30" y="214" width="120" height="22"/><rect x="30" y="192" width="120" height="22"/><rect x="30" y="170" width="120" height="22"/><rect x="30" y="148" width="120" height="22"/><rect x="30" y="126" width="120" height="22"/><rect x="30" y="104" width="120" height="22"/></g>
+<g style="fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4"><rect x="30" y="82" width="120" height="22"/><rect x="30" y="60" width="120" height="22"/><rect x="30" y="38" width="120" height="22"/></g>
+<text x="90" y="30" text-anchor="middle" class="mut" font-size="13">虛線：沒有移入的樓層</text>
+<g style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft);stroke-width:1.5"><rect x="240" y="214" width="120" height="22"/><rect x="240" y="192" width="120" height="22"/><rect x="240" y="170" width="120" height="22"/><rect x="240" y="148" width="120" height="22"/><rect x="240" y="126" width="120" height="22"/><rect x="240" y="104" width="120" height="22"/></g>
+<g style="fill:color-mix(in srgb,var(--acc) 30%,var(--card));stroke:var(--acc);stroke-width:1.5"><rect x="240" y="82" width="120" height="22"/><rect x="240" y="60" width="120" height="22"/><rect x="240" y="38" width="120" height="22"/></g>
+<path d="M370 38v66" style="stroke:var(--acc);stroke-width:2;fill:none"/><path d="M364 38h12M364 104h12" style="stroke:var(--acc);stroke-width:2"/>
+<text x="382" y="66" font-size="15" font-weight="700" style="fill:var(--acc)">移入</text><text x="382" y="85" font-size="15" font-weight="700" style="fill:var(--acc)">容積</text>
+<text x="195" y="160" text-anchor="middle" font-size="24" font-weight="700" class="mut">vs</text>
+<text x="90" y="260" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--bef)">A｜容移前</text>
+<text x="90" y="282" text-anchor="middle" font-size="13" class="mut">未含移入之基地價格</text>
+<text x="300" y="260" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--aft)">B｜容移後</text>
+<text x="300" y="282" text-anchor="middle" font-size="13" class="mut">含移入之基地價格</text>
+</svg>
+<div class="scen"><div><span class="tagc bef">情境 A</span><b>未含容積移入（容移前）</b><p>依法定容積＋其他獎勵開發。容積用<b style="display:inline;margin:0">實際設計額度</b>，不是把獎勵算到上限。</p></div>
+<div class="aft"><span class="tagc aft">情境 B</span><b>含容積移入（容移後）</b><p>再加上容積移轉、TOD、增額容積等要估價的容積，就是最後審定的總樓地板。</p></div></div>
+<div class="fbar">容積代金 ＝ <span class="a">含容積移入之基地價格</span> － <span class="b">未含容積移入之基地價格</span><small>兩個都是正常價格；兩個情境只能差在「容積」，其他參數要一致。</small></div>
+</div>
+<div class="card" id="types" style="scroll-margin-top:60px"><span class="kicker">圖解 2</span><h2>代金類型圖例：先認出是哪一種，再決定怎麼算</h2>
+<p class="sub">左邊是容積的來源，右邊是接受基地要付的錢。送出來的容積到了接受基地，一樣用「圖解 1」的兩個情境估價。</p>
+<svg class="fig only-d" viewBox="0 0 640 210" role="img" aria-label="容積流向：古蹟、歷史建築、公共設施保留地送出容積到接受基地；接受基地向市政府繳代金、價金或回饋，換得移入、增額或放寬的容積">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mut)"/></marker></defs>
+<g font-size="13" font-weight="700" text-anchor="middle">
+<g class="t-mon"><rect x="10" y="18" width="150" height="40" rx="10" style="fill:color-mix(in srgb,var(--c) 12%,var(--card));stroke:var(--c)"/><text x="85" y="43" style="fill:var(--c)">古蹟</text></g>
+<g class="t-hist"><rect x="10" y="78" width="150" height="40" rx="10" style="fill:color-mix(in srgb,var(--c) 12%,var(--card));stroke:var(--c)"/><text x="85" y="103" style="fill:var(--c)">歷史建築（含大稻埕）</text></g>
+<rect x="10" y="138" width="150" height="40" rx="10" style="fill:var(--tint);stroke:var(--line)"/><text x="85" y="163" class="mut">公共設施保留地</text>
+</g>
+<text x="85" y="200" text-anchor="middle" font-size="12" class="mut">送出基地（容積從這裡來）</text>
+<g style="stroke:var(--mut);stroke-width:1.5;fill:none" marker-end="url(#ah)"><path d="M162 38C220 40 230 70 262 88"/><path d="M162 98H262"/><path d="M162 158C220 156 230 126 262 108"/></g>
+<text x="212" y="128" text-anchor="middle" font-size="11" class="mut">移出容積</text>
+<g style="fill:color-mix(in srgb,var(--aft) 16%,var(--card));stroke:var(--aft);stroke-width:1.5"><rect x="270" y="158" width="96" height="20"/><rect x="270" y="138" width="96" height="20"/><rect x="270" y="118" width="96" height="20"/><rect x="270" y="98" width="96" height="20"/></g>
+<g style="fill:color-mix(in srgb,var(--acc) 30%,var(--card));stroke:var(--acc);stroke-width:1.5"><rect x="270" y="78" width="96" height="20"/><rect x="270" y="58" width="96" height="20"/><rect x="270" y="38" width="96" height="20"/></g>
+<text x="318" y="200" text-anchor="middle" font-size="12" class="mut">接受基地</text>
+<text x="318" y="32" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--acc)">多出來的容積</text>
+<rect x="474" y="40" width="156" height="120" rx="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/>
+<text x="552" y="66" text-anchor="middle" font-size="14" font-weight="700">市政府</text>
+<text x="552" y="92" text-anchor="middle" font-size="12" class="mut">代金・增額價金</text>
+<text x="552" y="112" text-anchor="middle" font-size="12" class="mut">TOD 回饋代金</text>
+<text x="552" y="132" text-anchor="middle" font-size="12" class="mut">80 條之 2 回饋</text>
+<g style="stroke:var(--acc);stroke-width:1.8;fill:none"><path d="M370 80H470" marker-end="url(#ah)"/><path d="M470 128H372" marker-end="url(#ah)"/></g>
+<text x="420" y="72" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--acc)">付錢</text>
+<text x="420" y="146" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--acc)">核准容積</text>
+<text x="552" y="182" text-anchor="middle" font-size="12" class="mut">付費端（要估多少錢）</text>
+</svg>
+<div class="flow only-m"><div><span class="k">來源端</span><b>送出基地</b><span>古蹟・歷史建築・公共設施保留地</span></div><i>→</i><div class="end"><span class="k">移出容積到</span><b>接受基地</b><span>多出來的容積要估價</span></div><i>⇄</i><div><span class="k">付費端</span><b>市政府</b><span>收代金、增額價金、TOD 回饋代金或 80 條之 2 回饋；核准移入、增額或放寬</span></div></div>
+<div class="tgroup"><p class="k">付費端：接受基地拿到容積，要付什麼錢</p><div class="types">
+<div class="ty t-fee" id="ty-fee"><div class="hd"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 28h28"/><rect x="4" y="19" width="7" height="9"/><rect x="20" y="9" width="8" height="19"/><path d="M7.5 15c1.5-6 7-8.5 11-6.5"/><path d="M16 6.5l3 2-1.8 3"/></svg></span><h3>一般容積代金<small>容積移轉｜以代金折繳</small></h3></div><p>接受基地不向地主買送出基地，改向政府繳代金取得移入容積。</p><div class="fx">代金 ＝ <b>含</b>容積移入之基地價格 － <b>未含</b>容積移入之基地價格</div><div class="meta"><span class="pct">價差 100%</span><span class="">容移後／容移前</span><span class="">本課 G1・G2・G3・G4・G7</span></div><button type="button" class="go" data-go="calc">到試算檢核 →</button></div>
+<div class="ty t-inc" id="ty-inc"><div class="hd"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 28h28"/><rect x="10" y="13" width="12" height="15"/><path d="M14 18h4M14 23h4"/><path d="M16 3v7M12.5 6.5h7"/></svg></span><h3>臺北增額容積<small>都市計畫增額容積｜繳增額容積價金</small></h3></div><p>在可申請增額容積的地區，向政府申請增加容積並繳價金。</p><div class="fx">增額容積價金 ＝ <b>含</b>增額容積之基地價格 － <b>未含</b>之基地價格</div><div class="meta"><span class="pct">價差 100%</span><span class="">增額後／增額前</span><span class="">本課 G5</span></div><button type="button" class="go" data-go="calc">到試算檢核 →</button></div>
+<div class="ty t-tod" id="ty-tod"><div class="hd"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 28h28"/><rect x="3" y="13" width="12" height="11" rx="3"/><path d="M3 19h12M6 24l-2 4M12 24l2 4"/><rect x="19" y="5" width="9" height="23"/><path d="M22 10h3M22 15h3M22 20h3"/></svg></span><h3>TOD 大眾運輸導向<small>捷運場站周邊｜獎勵或增額容積</small></h3></div><p>臺北為 TOD 獎勵容積回饋代金，新北為 TOD 增額容積價金，兩市都是全額。</p><div class="fx">金額 ＝ <b>含</b>該容積之基地價格 － <b>未含</b>之基地價格</div><p style="font-size:12px">新北許可要點第十一點的 50% 是價金繳入基金的分配，不是回饋比例。</p><div class="meta"><span class="pct">價差 100%</span><span class="">與增額一併申請時看一段式或二段式</span><span class="">本課 G5</span></div><button type="button" class="go" data-go="quick">到快算 →</button></div>
+<div class="ty t-802" id="ty-802"><div class="hd"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 28h28"/><rect x="4" y="10" width="12" height="18"/><path d="M8 15h4M8 20h4"/><path d="M28 16a6 6 0 0 0-9.5-4.5"/><path d="M18 7.5v4h4"/><path d="M21 20h6M24 17v6" opacity=".9"/></svg></span><h3>80 條之 2 容積放寬回饋<small>臺北市土管第 80 條之 2</small></h3></div><p>放寬容積的開發利益，以<b>淨利益</b>回饋市政府。不是土地價差法，不扣利潤與資本利息。</p><div class="fx">淨收益 ＝ 總銷 － 營建成本 － 管銷成本<br>回饋價值 ＝（放寬後 － 放寬前）淨收益 × <b>50%</b><br>應回饋樓地板 ＝（回饋價值 － 回饋車位價值）÷ 回饋設施當層單價</div><div class="meta"><span class="pct">淨利益 50%</span><span class="">放寬後／放寬前</span><span class="">範本草稿 115.11.23</span><span class="">本課 G6</span></div><button type="button" class="go" data-go="quick">到快算 80 條之 2 模式 →</button></div>
+</div></div>
+<div class="tgroup"><p class="k">來源端：容積從哪裡送出來</p><div class="types">
+<div class="ty t-mon" id="ty-mon"><div class="hd"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 16 5l12 6.5z"/><path d="M7 12v12M12.5 12v12M19.5 12v12M25 12v12"/><path d="M4 24.5h24M2.5 28h27"/></svg></span><h3>古蹟<small>送出基地｜文化資產</small></h3></div><p>古蹟因保存無法開發，把容積移到接受基地。</p><div class="fx">移入容積 ＝ 移出容積 ×（毗鄰可建築土地平均公告現值 ÷ 接受基地公告現值）<br>移出容積用基準容積全數，<b>不扣</b>古蹟本身現況容積</div><div class="meta"><span class="pct">不扣現況容積</span><span class="">只講觀念，不列入分組報告</span></div><button type="button" class="go" data-go="quick">到快算換算卡 →</button></div>
+<div class="ty t-hist" id="ty-hist"><div class="hd"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 28h27"/><path d="M5 28V11h22v17"/><path d="M4 11l2.5-4.5h19L28 11"/><path d="M9 28v-5.5a3 3 0 0 1 6 0V28M17 28v-5.5a3 3 0 0 1 6 0V28"/><path d="M9 15h4M19 15h4"/></svg></span><h3>歷史建築<small>送出基地｜文化資產（含大稻埕）</small></h3></div><p>歷史建築保存後仍有已建容積，移出時要先扣掉。</p><div class="fx">移入容積 ＝ 送出基地面積 ×（送出現值 ÷ 接受現值）× 接受基地容積率 ×（1 － <b>現況已建築容積 ÷ 基準容積</b>）</div><p style="font-size:12px">大稻埕依特定專用區作業要點第七點：可移出容積 ＝ 基準 － 實際保存及新建。</p><div class="meta"><span class="pct">要扣現況容積</span><span class="">容移實施辦法 §9Ⅱ</span></div><button type="button" class="go" data-go="quick">到快算換算卡 →</button></div>
+</div></div>
+<p class="sub" style="margin-top:12px">出處：容移代金及增額容積價金估價報告書範本、TOD 增額容積許可要點（115.05.14）、臺北市土管自治條例第 80 條之 2 與開發回饋價值範本草稿（115.11.23）、臺北市都發局常見問答（114.05.14）。教學整理，非審議依據。</p>
+</div>
 <div id="lessons" style="display:flex;flex-direction:column;gap:10px"></div>
 </section>
 
@@ -568,12 +712,12 @@ const LESSONS = [
     pts: ['代金＝含容積移入之基地價格 − 未含容積移入之基地價格。', '同一塊基地估兩次：容移後（含移入容積）與容移前（未含移入容積），兩個都是正常價格。', '容移前的容積用「實際設計額度」，不是把各種獎勵算到上限。', '方法以土地開發分析法為主，比較法是第二種方法，兩法加權後決定單價。'],
     w: `<div class="try"><h4>小試身手</h4><div class="grid"><label>含容積移入之基地價格<span class="u">億元</span><input type="number" id="t1a" value="60" inputmode="decimal"></label><label>未含容積移入之基地價格<span class="u">億元</span><input type="number" id="t1b" value="48" inputmode="decimal"></label><label>移入容積<span class="u">㎡</span><input type="number" id="t1c" value="2000" inputmode="decimal"></label></div><output id="t1o"></output></div>` },
   { t: '土地開發分析法：代金為什麼對售價這麼敏感', ref: '簡報二 PART 01 估價邏輯', quiz: [], go: ['sens', '到「敏感度」自己拉拉看'],
-    pts: ['V＝S÷(1＋R)÷(1＋i)−(C＋M)。總銷 S 先扣掉利潤與利息，再扣直接成本 C 與間接成本 M，剩下的才是土地價格。', '單價先取位到千位，再乘土地坪數，得到總價。', '簡報示範案：住宅售價漲 5%，代金漲 9.6%；營造施工費漲 5%，代金跌 5.2%。', '原因：土地價格是殘值，代金又是兩個殘值相減，誤差會被放大。所以審議對售價特別敏感。'] },
+    fig: `<div class="flow"><div><span class="k">STEP 1</span><b>總銷 S</b><span>住宅＋店面＋車位</span></div><i>→</i><div><span class="k">STEP 2</span><b>÷（1＋R）÷（1＋i）</b><span>扣利潤率與資本利息</span></div><i>→</i><div><span class="k">STEP 3</span><b>－（C＋M）</b><span>扣直接與間接成本</span></div><i>→</i><div class="end"><span class="k">剩下的</span><b>土地價格 V</b><span>殘值，所以對售價很敏感</span></div></div>`, pts: ['V＝S÷(1＋R)÷(1＋i)−(C＋M)。總銷 S 先扣掉利潤與利息，再扣直接成本 C 與間接成本 M，剩下的才是土地價格。', '單價先取位到千位，再乘土地坪數，得到總價。', '簡報示範案：住宅售價漲 5%，代金漲 9.6%；營造施工費漲 5%，代金跌 5.2%。', '原因：土地價格是殘值，代金又是兩個殘值相減，誤差會被放大。所以審議對售價特別敏感。'] },
   { t: '容移前情境怎麼建：削頂與地下室', ref: '簡報二 PART 02 範本精讀（臺北市）', quiz: [13, 1, 2],
-    pts: ['業主通常只給容移後方案，容移前情境要估價師自己重建。', '地上層：實設建蔽率不變，減少的容積由頂層依次遞減（削頂），不是重新設計一棟樓。', '地下層二選一。減少樓層：開挖率維持與容移後相同。不減層、縮開挖率：縮減幅度以不超過容移後開挖率的 10% 為原則，超過就改為刪減一層。', '容移前車位至少要滿足法定車位數。'],
+    fig: `<svg class="fig" viewBox="0 0 480 270" style="max-width:560px" role="img" aria-label="容移前情境重建：地上削頂，地下二選一（減一層或縮開挖率）"><line x1="4" y1="170" x2="476" y2="170" style="stroke:var(--ink);stroke-width:1.5"/><rect x="52.0" y="156" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="52.0" y="142" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="52.0" y="128" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="52.0" y="114" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="52.0" y="100" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="52.0" y="86" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="52.0" y="72" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="52.0" y="58" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="52.0" y="44" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="52.0" y="30" width="56" height="14" style="fill:color-mix(in srgb,var(--aft) 18%,var(--card));stroke:var(--aft)"/><rect x="15.0" y="170" width="130" height="16" style="fill:var(--tint);stroke:var(--mut)"/><rect x="15.0" y="186" width="130" height="16" style="fill:var(--tint);stroke:var(--mut)"/><rect x="15.0" y="202" width="130" height="16" style="fill:var(--tint);stroke:var(--mut)"/><rect x="15.0" y="218" width="130" height="16" style="fill:var(--tint);stroke:var(--mut)"/><text x="80" y="258" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--aft)">容移後</text><rect x="212.0" y="156" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="212.0" y="142" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="212.0" y="128" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="212.0" y="114" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="212.0" y="100" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="212.0" y="86" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="212.0" y="72" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="212.0" y="58" width="56" height="14" style="fill:none;stroke:var(--mut);stroke-dasharray:3 3"/><rect x="212.0" y="44" width="56" height="14" style="fill:none;stroke:var(--mut);stroke-dasharray:3 3"/><rect x="212.0" y="30" width="56" height="14" style="fill:none;stroke:var(--mut);stroke-dasharray:3 3"/><rect x="175.0" y="170" width="130" height="16" style="fill:var(--tint);stroke:var(--mut)"/><rect x="175.0" y="186" width="130" height="16" style="fill:var(--tint);stroke:var(--mut)"/><rect x="175.0" y="202" width="130" height="16" style="fill:var(--tint);stroke:var(--mut)"/><text x="240" y="258" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--bef)">前・做法一</text><rect x="372.0" y="156" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="372.0" y="142" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="372.0" y="128" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="372.0" y="114" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="372.0" y="100" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="372.0" y="86" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="372.0" y="72" width="56" height="14" style="fill:color-mix(in srgb,var(--bef) 18%,var(--card));stroke:var(--bef)"/><rect x="372.0" y="58" width="56" height="14" style="fill:none;stroke:var(--mut);stroke-dasharray:3 3"/><rect x="372.0" y="44" width="56" height="14" style="fill:none;stroke:var(--mut);stroke-dasharray:3 3"/><rect x="372.0" y="30" width="56" height="14" style="fill:none;stroke:var(--mut);stroke-dasharray:3 3"/><rect x="341.5" y="170" width="117" height="16" style="fill:var(--tint);stroke:var(--mut)"/><rect x="341.5" y="186" width="117" height="16" style="fill:var(--tint);stroke:var(--mut)"/><rect x="341.5" y="202" width="117" height="16" style="fill:var(--tint);stroke:var(--mut)"/><rect x="341.5" y="218" width="117" height="16" style="fill:var(--tint);stroke:var(--mut)"/><text x="400" y="258" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--bef)">前・做法二</text></svg><div class="scen" style="grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;margin-bottom:6px"><div class="aft"><b>容移後</b><p>10F／B4，開挖率 70%</p></div><div><b>容移前 做法一</b><p>削頂（虛線）；地下減一層，開挖率不變</p></div><div><b>容移前 做法二</b><p>削頂；地下不減層，開挖率縮到不低於 70% × 90% ＝ 63%</p></div></div>`, pts: ['業主通常只給容移後方案，容移前情境要估價師自己重建。', '地上層：實設建蔽率不變，減少的容積由頂層依次遞減（削頂），不是重新設計一棟樓。', '地下層二選一。減少樓層：開挖率維持與容移後相同。不減層、縮開挖率：縮減幅度以不超過容移後開挖率的 10% 為原則，超過就改為刪減一層。', '容移前車位至少要滿足法定車位數。'],
     w: `<div class="try"><h4>開挖率下限算一下</h4><div class="grid"><label>容移後開挖率<span class="u">%</span><input type="number" id="t3a" value="70" inputmode="decimal"></label></div><output id="t3o"></output></div>` },
   { t: '一致性：五個檢核', ref: '簡報二 PART 02 範本精讀', quiz: [12, 5], go: ['calc', '到「試算檢核」看燈號'],
-    pts: ['一、銷坪比一致。二、實設建蔽率一致。三、營造單價同一邏輯（都採下限、中間值或上限）。四、間接成本費率相同。五、檢核式：總銷增額大於總造價增額。', '檢核式不成立，代表移入容積沒有經濟價值，通常是售價或造價其中一邊設錯。', '比準戶單價原則上不因總樓層數不同而調整。均價差要由新增高樓層的樓層別效用支撐，成本不等於價值。', '兩個情境只能差在「容積」。參數不一致，代金就混進了參數差。'] },
+    fig: `<div class="flow chk5"><div><span class="k">1</span><b>銷坪比</b><span>前後一致</span></div><div><span class="k">2</span><b>實設建蔽率</b><span>前後一致</span></div><div><span class="k">3</span><b>營造單價</b><span>同一邏輯取值</span></div><div><span class="k">4</span><b>間接成本費率</b><span>前後相同</span></div><div class="end"><span class="k">5</span><b>總銷增額 ＞ 總造價增額</b><span>不成立＝移入容積沒有價值</span></div></div>`, pts: ['一、銷坪比一致。二、實設建蔽率一致。三、營造單價同一邏輯（都採下限、中間值或上限）。四、間接成本費率相同。五、檢核式：總銷增額大於總造價增額。', '檢核式不成立，代表移入容積沒有經濟價值，通常是售價或造價其中一邊設錯。', '比準戶單價原則上不因總樓層數不同而調整。均價差要由新增高樓層的樓層別效用支撐，成本不等於價值。', '兩個情境只能差在「容積」。參數不一致，代金就混進了參數差。'] },
   { t: '開發年期、利潤率與造價加價', ref: '簡報二 PART 02 範本精讀（臺北市）', quiz: [3, 8, 10],
     pts: ['臺北市：容移前後都不計都市更新審議期間，也不計容積代金審議期程。', '利潤率跟著開發年期查表。先確認年期算對，再查表。容移後年期較長，利潤率不應低於容移前。', '這張利潤率表只適用容積代金估價，其他估價回到第四號公報。', '綠建築按每坪金額加價，智慧建築按總工程造價比例加價，兩者計價基礎不同。'],
     w: `<div class="try"><h4>查利潤率（臺北市範本）</h4><div class="grid"><label>開發年期<span class="u">年</span><input type="number" id="t5a" value="4.2" step="0.1" inputmode="decimal"></label></div><output id="t5o"></output></div>` },
@@ -583,11 +727,11 @@ const LESSONS = [
     pts: ['跨縣市最常見的錯，就是拿臺北的規定審新北的案子，或反過來。', '最容易錯的一項：審議期間。臺北不計入，新北依表加計。'],
     w: `<div class="scroll"><table id="rules"><thead><tr><th>項目</th><th>臺北市</th><th>新北市</th></tr></thead><tbody id="rules-body"></tbody></table></div>` },
   { t: '審議：一份報告要過幾關', ref: '簡報二 PART 03 審議流程與公會協檢（臺北市）', quiz: [], go: ['review', '到「審查演練」當一次協檢委員'],
-    pts: ['臺北市三層審議：公會協檢、專案小組（初審與複審）、審議委員會。', '流程：交辦後 7 日內開前期工作會議，三家估價，公會協檢，專案小組，最後審議會評議決定代金。', '前期工作會議的目的，是把三家估價師的容移前後量體參數對到一致。', '協檢看六類：基本資料、估價條件、土地開發分析法、土地比較法、價格決定、附件。', '審查意見的寫法：問題、依據、請補正事項。'] }
+    fig: `<div class="flow"><div><span class="k">STEP 1</span><b>交辦</b><span>7 日內開前期工作會議</span></div><i>→</i><div><span class="k">STEP 2</span><b>三家估價</b><span>量體參數先對到一致</span></div><i>→</i><div><span class="k">STEP 3</span><b>公會協檢</b><span>六類重點</span></div><i>→</i><div><span class="k">STEP 4</span><b>專案小組</b><span>初審、複審</span></div><i>→</i><div class="end"><span class="k">STEP 5</span><b>審議會</b><span>評議決定代金</span></div></div>`, pts: ['臺北市三層審議：公會協檢、專案小組（初審與複審）、審議委員會。', '流程：交辦後 7 日內開前期工作會議，三家估價，公會協檢，專案小組，最後審議會評議決定代金。', '前期工作會議的目的，是把三家估價師的容移前後量體參數對到一致。', '協檢看六類：基本資料、估價條件、土地開發分析法、土地比較法、價格決定、附件。', '審查意見的寫法：問題、依據、請補正事項。'] }
 ];
 let lRead = {}; try { lRead = JSON.parse(localStorage.getItem('tdr_learn') || '{}'); } catch (e) {}
 function renderLearn() {
-  $('#lessons').innerHTML = LESSONS.map((L, k) => `<details class="lesson ${lRead[k] ? 'read' : ''}" data-k="${k}"><summary><span class="no">${lRead[k] ? '✓' : k + 1}</span><span>${L.t}</span></summary><div class="in"><ul class="pts">${L.pts.map(x => `<li>${x}</li>`).join('')}</ul>${L.w || ''}<p class="ref">出處：${L.ref}</p><div class="btns"><button class="btn" data-read="${k}" type="button">${lRead[k] ? '已看懂（再按取消）' : '我看懂了'}</button>${L.quiz.length ? `<button class="btn ghost" data-lq="${k}" type="button">做這一堂的 ${L.quiz.length} 題</button>` : ''}${L.go ? `<button class="btn ghost" data-go="${L.go[0]}" type="button">${L.go[1]}</button>` : ''}</div></div></details>`).join('');
+  $('#lessons').innerHTML = LESSONS.map((L, k) => `<details class="lesson ${lRead[k] ? 'read' : ''}" data-k="${k}"><summary><span class="no">${lRead[k] ? '✓' : k + 1}</span><span>${L.t}</span></summary><div class="in">${L.fig || ''}<ul class="pts">${L.pts.map(x => `<li>${x}</li>`).join('')}</ul>${L.w || ''}<p class="ref">出處：${L.ref}</p><div class="btns"><button class="btn" data-read="${k}" type="button">${lRead[k] ? '已看懂（再按取消）' : '我看懂了'}</button>${L.quiz.length ? `<button class="btn ghost" data-lq="${k}" type="button">做這一堂的 ${L.quiz.length} 題</button>` : ''}${L.go ? `<button class="btn ghost" data-go="${L.go[0]}" type="button">${L.go[1]}</button>` : ''}</div></div></details>`).join('');
   $$('#lessons [data-read]').forEach(b => b.onclick = () => { const k = +b.dataset.read; if (lRead[k]) delete lRead[k]; else lRead[k] = 1; try { localStorage.setItem('tdr_learn', JSON.stringify(lRead)); } catch (e) {} const open = $$('#lessons details').map(d => d.open); renderLearn(); $$('#lessons details').forEach((d, j) => d.open = open[j] && !(j === k && lRead[k])); if (lRead[k] && $$('#lessons details')[k + 1]) { const n = $$('#lessons details')[k + 1]; n.open = true; n.scrollIntoView({ block: 'start', behavior: 'smooth' }); } renderHome(); });
   $$('#lessons [data-lq]').forEach(b => b.onclick = () => { const L = LESSONS[+b.dataset.lq]; go('quiz'); startQuiz(L.quiz, '第 ' + (+b.dataset.lq + 1) + ' 堂：' + L.t); });
   $$('#lessons [data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
@@ -986,5 +1130,10 @@ document.addEventListener('DOMContentLoaded', initCloud);
   ['hc-type','hc-area','hc-far','hc-built','hc-pv','hc-rpv','hc-rfar','hc-ratio'].forEach(id=>{$(id).addEventListener('input',run);$(id).addEventListener('change',run);});
   run();
 })();
+</script>
+<script>
+/* 115.12.02 圖解：首頁圖例按鈕跳到學堂的類型卡；學堂圖解卡上的按鈕切分頁 */
+document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { go('learn'); setTimeout(() => { const e = document.getElementById(b.dataset.jump); if (e) { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.animate && e.animate([{ boxShadow: '0 0 0 3px var(--acc)' }, { boxShadow: '0 0 0 0 transparent' }], { duration: 1400 }); } }, 80); }));
+document.querySelectorAll('#types [data-go]').forEach(b => b.addEventListener('click', () => { go(b.dataset.go); window.scrollTo({ top: 0 }); }));
 </script>
 </body></html>
