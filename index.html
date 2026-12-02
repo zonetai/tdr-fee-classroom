@@ -261,8 +261,8 @@ footer{border-top:1px solid var(--line);padding-top:14px}
 <div class="card"><h2>網路學堂</h2><p class="sub">對應簡報二。每堂看完按「我看懂了」，再做該堂的題目。</p><div class="pbar"><i id="learn-bar" style="width:0"></i></div><p class="sub" id="learn-sum"></p></div>
 <div class="card" id="concept"><span class="kicker">圖解 1</span><h2>同一基地、兩套情境、一個差額</h2>
 <div class="sc" data-scene="s1"></div>
-<div class="scen"><div><span class="tagc bef">情境 A</span><b>未含容積移入（容移前）</b><p>依法定容積＋其他獎勵開發。容積用<b style="display:inline;margin:0">實際設計額度</b>，不是把獎勵算到上限。</p></div>
-<div class="aft"><span class="tagc aft">情境 B</span><b>含容積移入（容移後）</b><p>再加上容積移轉、TOD、增額容積等要估價的容積，就是最後審定的總樓地板。</p></div></div>
+<div class="scen"><div class="aft"><span class="tagc aft">情境 B</span><b>先有：含容積移入（容移後）</b><p>業主送來的方案，含容積移轉、TOD、增額或放寬等要估價的容積，就是最後審定的總樓地板。</p></div><div><span class="tagc bef">情境 A</span><b>再往回推：未含容積移入（容移前）</b><p>從容移後方案從上往下削頂、地下室減層或縮開挖率重建。容積用<b style="display:inline;margin:0">實際設計額度</b>，不是把獎勵算到上限。</p></div>
+</div>
 <div class="fbar">容積代金 ＝ <span class="a">含容積移入之基地價格</span> － <span class="b">未含容積移入之基地價格</span><small>兩個都是正常價格；兩個情境只能差在「容積」，其他參數要一致。</small></div>
 </div>
 <div class="card" id="types" style="scroll-margin-top:60px"><span class="kicker">圖解 2</span><h2>代金類型圖例：先認出是哪一種，再決定怎麼算</h2>
@@ -1165,36 +1165,46 @@ document.querySelectorAll('#types [data-go]').forEach(b => b.addEventListener('c
   const SC = {};
   /* ---- 圖解 1：同一基地、兩套情境 ---- */
   SC.s1 = () => {
-    const W = 520, H = 440, P = iso(17, 118, 298), w = 4.2, d = 3, fh = 0.92;
-    const gnd = [P(-3, -11, 0), P(14, -11, 0), P(14, 7, 0), P(-3, 7, 0)];
-    const A = []; for (let i = 0; i < 11; i++) A.push({ c: C.bef, k: 'A' }); for (let i = 0; i < 3; i++) A.push({ c: '', k: 'G', ghost: 1 });
-    const B = []; for (let i = 0; i < 11; i++) B.push({ c: C.aft, k: 'B' }); for (let i = 0; i < 3; i++) B.push({ c: C.acc, k: 'I' });
+    const W = 520, H = 486, P = iso(16, 118, 290), w = 4.2, d = 3, fh = 0.92, bh = 0.9;
+    const bw = w + 1.8, bd = d + 1.4, ox = -0.9, oy = -0.7, bw2 = bw * 0.9, ox2 = ox + (bw - bw2) / 2;
     const bx = 7.6, by = -7.6;
+    const base = (x0, y0, ww, dd, ghostLast) => [3, 2, 1, 0].map(i => `<g class="fl${ghostLast && i === 3 ? ' ghf' : ''}">${box(P, x0, y0, -(i + 1) * bh, ww, dd, bh, C.base, { ghost: ghostLast && i === 3, stroke: '#8b7f68' })}</g>`).join('');
+    const Bf = []; for (let i = 0; i < 11; i++) Bf.push({ c: C.aft }); for (let i = 0; i < 3; i++) Bf.push({ c: C.acc });
+    const Af = []; for (let i = 0; i < 11; i++) Af.push({ c: C.bef }); for (let i = 0; i < 3; i++) Af.push({ ghost: 1 });
+    const only = (html, from) => html.split('<g class="fl').slice(from + 1).map(s => '<g class="fl' + s).join('');
     const fa = P(w, d, 0), fb = P(bx + w, by + d, 0);
     const ta = P(w / 2, d / 2, 11 * fh), tb = P(bx + w / 2, by + d / 2, 14 * fh);
     const br0 = P(bx + w, by, 11 * fh), br1 = P(bx + w, by, 14 * fh);
-    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="逐步動畫：容移前與容移後兩棟樓，差額就是代金">
-${clouds(W)}<polygon points="${pp(gnd)}" class="gnd"/>
-<g data-k="A" class="grp">${tower(P, 0, 0, w, d, fh, A.slice(0, 11), 0)}</g>
-<g data-k="G" class="grp">${tower(P, 0, 0, w, d, fh, A, 0).split('<g class="fl').slice(12).map(s => '<g class="fl' + s).join('')}</g>
-<g data-k="B" class="grp">${tower(P, bx, by, w, d, fh, B.slice(0, 11), 300)}</g>
-<g data-k="I" class="grp">${tower(P, bx, by, w, d, fh, B, 0).split('<g class="fl').slice(12).map(s => '<g class="fl' + s).join('')}</g>
-<g data-k="brace" class="pop"><path d="M${br0[0] + 10},${br1[1]} h8 V${br0[1]} h-8" fill="none" stroke="var(--acc)" stroke-width="2"/>${txt(br0[0] + 24, (br0[1] + br1[1]) / 2 - 2, '移入容積', 'lb acc', 'start')}${txt(br0[0] + 24, (br0[1] + br1[1]) / 2 + 15, '多 3 層（示意）', 'sm', 'start')}</g>
-<g data-k="cut" class="pop">${txt(ta[0] + 0, P(0, 0, 14 * fh)[1] - 18, '削頂：從頂層依次扣', 'sm')}</g>
+    const aTop = P(0, 0, 14 * fh), bTop = P(bx, by, 14 * fh);
+    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="逐步動畫：先有容移後方案，再從上往下削頂、地下室減層或縮開挖率，重建容移前情境，兩者地價差額就是代金">
+${clouds(W)}
+<g data-k="BB" class="grp">${base(bx + ox, by + oy, bw, bd)}</g>
+<g data-k="AB4" class="grp">${base(ox, oy, bw, bd)}</g>
+<g data-k="AB3" class="grp">${base(ox, oy, bw, bd, true)}</g>
+<g data-k="AB9" class="grp">${base(ox2, oy + 0.1, bw2, bd - 0.2)}</g>
+<g class="soil">${box(P, -3, -11, -4.2, 17, 18, 4.2, '#c9b48c')}</g>
+<g data-k="B" class="grp">${tower(P, bx, by, w, d, fh, Bf.slice(0, 11), 0)}</g>
+<g data-k="I" class="grp">${only(tower(P, bx, by, w, d, fh, Bf, 300), 11)}</g>
+<g data-k="A" class="grp">${tower(P, 0, 0, w, d, fh, Af.slice(0, 11), 0)}</g>
+<g data-k="G" class="grp">${only(tower(P, 0, 0, w, d, fh, Af, 400), 11)}</g>
+<g data-k="brace" class="pop"><path d="M${br0[0] + 10},${br1[1]} h8 V${br0[1]} h-8" fill="none" stroke="var(--acc)" stroke-width="2"/>${txt(br0[0] + 24, (br0[1] + br1[1]) / 2 - 2, '移入／放寬', 'lb acc', 'start')}${txt(br0[0] + 24, (br0[1] + br1[1]) / 2 + 15, '的容積（示意）', 'sm', 'start')}</g>
+<g data-k="cut" class="pop"><path d="M${bTop[0] - 10},${bTop[1] - 6} Q ${(aTop[0] + bTop[0]) / 2},${bTop[1] - 50} ${aTop[0] + 50},${aTop[1] - 18}" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="5 5" class="flowln" marker-end="url(#ah1)"/>${txt((aTop[0] + bTop[0]) / 2, bTop[1] - 44, '照容移後方案，從上往下削', 'sm')}</g>
 ${tag(ta[0], P(0, 0, 11 * fh)[1] - 12, '土地價格', 'V 前', 'tags', 'var(--bef)')}
 ${tag(tb[0], P(bx, by, 14 * fh)[1] - 12, '土地價格', 'V 後', 'tags', 'var(--aft)')}
 <g data-k="fee" class="pop">${(() => { const ya = P(0, 0, 11 * fh)[1], cx = (ta[0] + tb[0]) / 2 + 4, cy = ya + 70; return `<path d="M${ta[0] + 30},${ya - 8} Q ${cx - 30},${ya + 10} ${cx - 50},${cy}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 5" class="flowln"/><path d="M${tb[0] - 30},${P(bx, by, 14 * fh)[1] - 8} Q ${cx + 40},${ya - 30} ${cx + 50},${cy - 20}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 5" class="flowln"/><rect x="${cx - 62}" y="${cy - 20}" width="124" height="42" rx="10" fill="var(--acc)"/><text x="${cx}" y="${cy - 3}" class="tg1" text-anchor="middle">容積代金</text><text x="${cx}" y="${cy + 15}" class="tg2" text-anchor="middle">＝ V 後 − V 前</text>`; })()}</g>
-<g data-k="docs" class="pop">${[0, 1, 2].map(i => { const x = 222 + i * 26, y = 286; return `<g><rect x="${x}" y="${y}" width="20" height="26" rx="2" fill="var(--card)" stroke="var(--mut)"/><line x1="${x + 4}" y1="${y + 8}" x2="${x + 16}" y2="${y + 8}" stroke="var(--mut)"/><line x1="${x + 4}" y1="${y + 13}" x2="${x + 16}" y2="${y + 13}" stroke="var(--mut)"/><line x1="${x + 4}" y1="${y + 18}" x2="${x + 12}" y2="${y + 18}" stroke="var(--mut)"/></g>`; }).join('')}<circle cx="257" cy="299" r="38" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="3 5" class="ring"/>${txt(257, 254, '三家估價', 'sm')}</g>
-<g data-k="lA" class="lab">${txt(fa[0] - 18, fa[1] + 26, '容移前（示意 11F）', 'lb bef')}</g>
-<g data-k="lB" class="lab">${txt(fb[0] - 18, fb[1] + 26, '容移後（示意 14F）', 'lb aft')}</g>
+<g data-k="lA" class="lab">${txt(fa[0] - 14, 440, '容移前（重建）', 'lb bef')}${txt(fa[0] - 14, 460, '示意 11F', 'sm')}</g>
+<g data-k="lB" class="lab">${txt(fb[0] - 14, 440, '容移後／放寬後', 'lb aft')}${txt(fb[0] - 14, 460, '示意 14F／B4', 'sm')}</g>
+<g data-k="n1" class="pop">${txt(W / 2, 474, '地下：減一層，開挖率不變', 'lb acc')}</g>
+<g data-k="n2" class="pop">${txt(W / 2, 474, '地下：不減層，開挖率 ≧ 容移後 × 90%', 'lb acc')}</g>
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
 </svg>`;
     const steps = [
-      { t: '容移前：實際設計', c: '同一塊地，只用法定容積與毋須估價的獎勵，照實際設計蓋出來。這是「未含容積移入」的情境，用實際設計額度，不是把獎勵算到上限。', on: ['A', 'lA'], dim: ['B', 'lB'] },
-      { t: '移入容積', c: '再加上移入的容積（容積移轉、增額、TOD 等要估價的容積），同一塊地多蓋幾層。這是「含容積移入」的情境，也就是最後審定的總樓地板。', on: ['A', 'lA', 'B', 'I', 'lB', 'brace'] },
-      { t: '容移前要自己重建', c: '業主通常只給容移後方案。容移前用「削頂」重建：實設建蔽率不變，少掉的容積從頂層依次扣；地下室減一層，或不減層但開挖率不低於容移後的 90%。', on: ['A', 'G', 'cut', 'lA', 'B', 'I', 'lB'] },
-      { t: '兩套估價', c: '兩個情境各用土地開發分析法算一次土地價格：V ＝ S ÷（1＋R）÷（1＋i）−（C＋M）。兩個都是正常價格，其他參數要一致，只能差在容積。', on: ['A', 'B', 'I', 'lA', 'lB', 'tags'] },
-      { t: '差額就是代金', c: '容積代金 ＝ 含容積移入之基地價格 − 未含容積移入之基地價格。土地價格是殘值，代金又是兩個殘值相減，所以對售價特別敏感。', on: ['A', 'B', 'I', 'lA', 'lB', 'tags', 'fee'] },
-      { t: '三家查估、三層審議', c: '主管機關委託三家估價。臺北市再經公會協檢、專案小組（初審、複審）、審議委員會評議決定代金。', on: ['A', 'B', 'I', 'lA', 'lB', 'fee', 'docs'] }
+      { t: '先有容移後方案', c: '業主送來的是容移後（80 條之 2 則是放寬後）的建築方案：含移入或放寬的容積，就是最後審定的總樓地板。容移前情境不是另外設計，而是從這個方案往回推。', on: ['B', 'I', 'BB', 'brace', 'lB'] },
+      { t: '從上往下削頂', c: '實設建蔽率不變，把移入（放寬）的容積從頂層依次扣掉，就是容移前的地上層。虛線是削掉的樓層。這是「未含容積移入」的情境，用實際設計額度，不是把獎勵算到上限。', on: ['B', 'I', 'BB', 'lB', 'A', 'G', 'AB4', 'cut', 'lA'] },
+      { t: '地下室做法一：減一層', c: '地上變矮，地下室也要跟著調。做法一是直接減少地下樓層，開挖率維持與容移後相同。', on: ['B', 'I', 'BB', 'lB', 'A', 'G', 'AB3', 'lA', 'n1'] },
+      { t: '地下室做法二：縮開挖率', c: '做法二是不減層、縮小開挖率。縮減幅度以不超過容移後開挖率的 10% 為原則（例：70% × 90% ＝ 63%），超過就改為減一層。容移前車位至少要滿足法定車位數。', on: ['B', 'I', 'BB', 'lB', 'A', 'G', 'AB9', 'lA', 'n2'] },
+      { t: '兩套估價', c: '兩個情境各用土地開發分析法算一次土地價格：V ＝ S ÷（1＋R）÷（1＋i）−（C＋M）。兩個都是正常價格，其他參數要一致，只能差在容積。', on: ['B', 'I', 'BB', 'lB', 'A', 'AB3', 'lA', 'tags'] },
+      { t: '差額就是代金', c: '容積代金 ＝ 含容積移入之基地價格 − 未含容積移入之基地價格。土地價格是殘值，代金又是兩個殘值相減，所以對售價特別敏感。80 條之 2 則改用淨利益 × 50%。', on: ['B', 'I', 'BB', 'lB', 'A', 'AB3', 'lA', 'tags', 'fee'] }
     ];
     return { svg, steps };
   };
