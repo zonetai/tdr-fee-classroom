@@ -357,6 +357,17 @@ footer{border-top:1px solid var(--line);padding-top:14px}
 </section>
 <section id="sens" hidden>
 <div class="card"><h2>拉動參數，看代金怎麼變</h2><p style="font-size:13px;color:var(--mut);margin-bottom:10px">調整同時套用於容移前、後兩個情境。</p><div id="sens-ctl"></div><div class="btns" style="margin:12px 0"><button class="btn ghost" id="sens-reset">歸零</button></div><div id="sens-out"></div></div>
+<div class="card"><h2>預售收入不計息：資金結構怎麼影響代金</h2><p style="font-size:13px;color:var(--mut);margin-bottom:10px">資本利息綜合利率的資金來源分預售收入、自有資金、借貸資金三塊，預售收入不計息。臺北市範本示範採預售 10%／自有 40%／借貸 50%；若改成沒有預售（0／50／50），加權利率上升，容移前後兩個情境的資本利息都變多。先填「目前 i 是用哪一組資金結構與利率算的」，再拉試算預售比例。</p>
+<div class="grid" id="ps-ctl">
+<label for="ps_p0">目前 i 的預售比例（%）<input id="ps_p0" type="number" min="0" max="90" step="1" value="10"></label>
+<label for="ps_l">借貸比例（%）<input id="ps_l" type="number" min="0" max="100" step="1" value="50"></label>
+<label for="ps_ro">自有資金利率（%）<input id="ps_ro" type="number" min="0" step="0.001" value="1.7"></label>
+<label for="ps_rl">借貸資金利率（%）<input id="ps_rl" type="number" min="0" step="0.001" value="3.264"></label>
+</div>
+<label for="ps_p" style="display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px;margin-top:10px">試算預售比例（自有＝100－預售－借貸）<output id="ps_pv">0%</output><input type="range" id="ps_p" min="0" max="30" step="1" value="0" style="width:100%;accent-color:var(--brick)"></label>
+<div class="scroll" style="margin-top:10px"><table><thead><tr><th>資金結構<br>預售／自有／借貸</th><th>加權利率</th><th>綜合利率 i<br>後／前</th><th>資本利息<br>後／前</th><th>決定單價<br>後／前</th><th>代金</th><th>與目前差</th></tr></thead><tbody id="ps-rows"></tbody></table></div>
+<p class="sub" id="ps-note" style="margin-top:8px"></p>
+<p class="hint"><b>想一想</b>沒有預售時，容移前後的資本利息都增加，為什麼代金反而變少？容移後總銷較大、年期較長，資本利息增加的金額比容移前多，兩個殘值相減後代金下降。再想想：土地在預售前就要取得，預售款又多進履約保證或信託專戶，範本的 10% 預售不計息，報告書要怎麼說明依據？改成 0／50／50 又要怎麼說明？</p></div>
 <div class="card"><h2>哪個參數最敏感</h2><div id="tornado"></div><p class="hint"><b>想一想</b>售價變動 5% 對代金的影響，為什麼遠大於 5%？這就是剩餘法的槓桿：土地價格是總銷扣掉成本與利潤後的殘值，代金又是兩個殘值的差。</p></div>
 </section>
 <section id="review" hidden>
@@ -635,7 +646,7 @@ function render() {
   const R = RULES[state.city];
   const ready = ['aft', 'bef'].every(k => state[k].resPrice > 0 && state[k].cost > 0 && state[k].regArea > 0 && state[k].years > 0);
   $('#todo').hidden = ready;
-  if (!ready) { $('#todo').innerHTML = '<b>還差價格與成本</b>本案只預載量體。請在下方填入住宅、店面、車位單價、營造單價、總登記面積、費率、年期、R 與 i；或到「① 開案」貼上 Excel 交換碼。填齊後才會亮燈。'; $('#ruleset').textContent = `${R.name}｜${R.ver}`; $('#kpi').innerHTML = ''; $('#checks').innerHTML = ''; $('#sum').innerHTML = ''; $('#steps').innerHTML = ''; $('#sens-out').innerHTML = '<em>這個案件還沒填價格與成本。先到「試算檢核」載入範例北安段，就能拉動參數。</em>'; $('#tornado').innerHTML = ''; return; }
+  if (!ready) { $('#todo').innerHTML = '<b>還差價格與成本</b>本案只預載量體。請在下方填入住宅、店面、車位單價、營造單價、總登記面積、費率、年期、R 與 i；或到「① 開案」貼上 Excel 交換碼。填齊後才會亮燈。'; $('#ruleset').textContent = `${R.name}｜${R.ver}`; $('#kpi').innerHTML = ''; $('#checks').innerHTML = ''; $('#sum').innerHTML = ''; $('#steps').innerHTML = ''; $('#sens-out').innerHTML = '<em>這個案件還沒填價格與成本。先到「試算檢核」載入範例北安段，就能拉動參數。</em>'; $('#tornado').innerHTML = ''; $('#ps-rows').innerHTML = ''; $('#ps-note').textContent = ''; return; }
   const { r, checks } = check(state);
   $('#ruleset').textContent = `${R.name}｜${R.ver}`;
   $('#kpi').innerHTML = [
@@ -660,16 +671,39 @@ function render() {
 /* 敏感度 */
 const SENS = [['price', '住宅均價', '%', 5], ['cost', '營造施工費', '%', 5], ['park', '車位單價', '%', 5], ['R', '利潤率', '個百分點', 1], ['i', '資本利息綜合利率', '個百分點', 1]];
 function shifted(d) { const c = clone(state);
-  for (const s of [c.aft, c.bef]) { s.resPrice *= 1 + (d.price || 0) / 100; s.shopPrice *= 1 + (d.price || 0) / 100; s.cost *= 1 + (d.cost || 0) / 100; s.parkPrice *= 1 + (d.park || 0) / 100; s.R += d.R || 0; s.i += d.i || 0; }
+  for (const s of [c.aft, c.bef]) { s.resPrice *= 1 + (d.price || 0) / 100; s.shopPrice *= 1 + (d.price || 0) / 100; s.cost *= 1 + (d.cost || 0) / 100; s.parkPrice *= 1 + (d.park || 0) / 100; s.R += d.R || 0; s.i += d.i || 0; if (d.iMul) s.i = Math.round(s.i * d.iMul * 100) / 100; }
   return calc(c).fee; }
 function renderSens(r) {
   const d = {}; SENS.forEach(([k]) => d[k] = parseFloat($('#s_' + k).value)); SENS.forEach(([k, , u]) => $('#sv_' + k).textContent = (d[k] > 0 ? '+' : '') + d[k] + (u === '%' ? '%' : ' pp'));
   const f = shifted(d), ch = (f - r.fee) / r.fee * 100;
   $('#sens-out').innerHTML = `<b>${nf(f)} 元</b><span class="${ch < 0 ? 'dn' : 'up'}">${ch >= 0 ? '+' : ''}${ch.toFixed(1)}%</span><em>原代金 ${nf(r.fee)} 元</em>`;
-  const rows = SENS.map(([k, l, u, st]) => { const lo = (shifted({ [k]: -st }) - r.fee) / r.fee * 100, hi = (shifted({ [k]: st }) - r.fee) / r.fee * 100; return { l: `${l} ±${st}${u === '%' ? '%' : 'pp'}`, lo, hi, w: Math.max(Math.abs(lo), Math.abs(hi)) }; }).sort((a, b) => b.w - a.w);
+  const rows = SENS.map(([k, l, u, st]) => { const lo = (shifted({ [k]: -st }) - r.fee) / r.fee * 100, hi = (shifted({ [k]: st }) - r.fee) / r.fee * 100; return { l: `${l} ±${st}${u === '%' ? '%' : 'pp'}`, lo, hi, w: Math.max(Math.abs(lo), Math.abs(hi)) }; });
+  const ps = psRead(); if (ps) { const lo = (shifted({ iMul: psMul(ps, Math.max(0, ps.p0 - 10)) }) - r.fee) / r.fee * 100, hi = (shifted({ iMul: psMul(ps, Math.min(100 - ps.l, ps.p0 + 10)) }) - r.fee) / r.fee * 100; rows.push({ l: '預售比例 ±10pp', lo, hi, w: Math.max(Math.abs(lo), Math.abs(hi)) }); }
+  rows.sort((a, b) => b.w - a.w);
+  renderPresale(r);
   const mx = Math.max(...rows.map(x => x.w), 1);
   $('#tornado').innerHTML = rows.map(x => { const L = Math.min(x.lo, x.hi), H = Math.max(x.lo, x.hi);
     return `<div class="tr"><span>${x.l}</span><div class="bar"><i style="left:${50 + L / mx * 48}%;width:${(H - L) / mx * 48}%"></i></div><b>${L.toFixed(1)}% ~ +${H.toFixed(1)}%</b></div>`; }).join('');
+}
+
+/* 預售收入不計息：技術規則第 79 條 i＝加權利率×（開發年期×土地價值比率＋建築年期×建物價值比率×½），加權利率是共同因子，故以比例換算 */
+function psRead() { const g = id => parseFloat($('#' + id).value); const o = { p0: g('ps_p0'), l: g('ps_l'), ro: g('ps_ro'), rl: g('ps_rl'), p: g('ps_p') };
+  if ([o.p0, o.l, o.ro, o.rl, o.p].some(x => isNaN(x) || x < 0) || o.p0 + o.l > 100) return null; return o; }
+const psRate = (o, p) => (100 - p - o.l) / 100 * o.ro + o.l / 100 * o.rl;
+function psMul(o, p) { const b = psRate(o, o.p0); return b > 0 ? psRate(o, p) / b : 1; }
+function renderPresale(r) { $('#ps_pv').textContent = $('#ps_p').value + '%'; const o = psRead();
+  if (!o) { $('#ps-rows').innerHTML = ''; $('#ps-note').textContent = '請確認：比例與利率不可為負，目前預售＋借貸不可超過 100%。'; return; }
+  const yi = x => nf(x / 1e8, 2) + ' 億';
+  const cap = (s, sc) => { const x = s.S / (1 + sc.R / 100); return x - x / (1 + sc.i / 100); };
+  const list = [['目前（基準）', o.p0]];
+  if (o.l === 50) [['有預售', 10], ['沒有預售', 0]].forEach(x => { if (x[1] !== o.p0) list.push(x); });
+  list.push(['試算', Math.min(o.p, 100 - o.l)]);
+  $('#ps-rows').innerHTML = list.map(([lab, p], idx) => {
+    const mul = psMul(o, p), c = clone(state); for (const s of [c.aft, c.bef]) s.i = Math.round(s.i * mul * 100) / 100;
+    const q = calc(c), d = q.fee - r.fee, pct = r.fee ? d / r.fee * 100 : 0;
+    return `<tr${idx === 0 ? ' style="font-weight:600"' : ''}><td>${lab}<br><span style="color:var(--mut);font-size:12px">${p}／${100 - p - o.l}／${o.l}</span></td><td>${psRate(o, p).toFixed(4)}%</td><td>${c.aft.i.toFixed(2)}%／${c.bef.i.toFixed(2)}%</td><td>${yi(cap(q.a, c.aft))}／${yi(cap(q.b, c.bef))}</td><td>${nf(q.a.fin)}／${nf(q.b.fin)}</td><td>${nf(q.fee)}</td><td class="${d < 0 ? 'dn' : 'up'}">${idx === 0 ? '—' : (d >= 0 ? '+' : '') + nf(d) + '（' + (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%）'}</td></tr>`; }).join('');
+  const curve = [0, 5, 10, 15, 20, 25, 30].filter(p => p <= 100 - o.l).map(p => `${p}%：${nf(Math.round(shifted({ iMul: psMul(o, p) }) / 1e4))} 萬`).join('｜');
+  $('#ps-note').innerHTML = `換算方式：綜合利率＝加權利率×（開發年期×土地價值比率＋建築年期×建物價值比率×½），加權利率是共同因子，所以以「新加權利率÷目前加權利率」等比例換算容移前後的 i（取至 0.01%），年期與土地價值比率不變；與重新跑 Excel 可能差 0.01 個百分點。資本利息＝S÷(1＋R)×i÷(1＋i)。${o.l !== 50 ? '借貸比例不是 50%，只列目前與試算兩列。' : ''}${state.city === 'ntpc' ? '<br><b>新北市</b>注意事項規定自有與借貸各 50%（沒有預售），本案請把「目前 i 的預售比例」填 0。' : ''}<br>預售比例對應代金：${curve}。本表不含上方「拉動參數」的滑桿變動。`;
 }
 
 /* 測驗：作答存在本機，可重做錯題；每答一題照舊寫入 quiz_answers */
@@ -809,6 +843,7 @@ function init() {
   $('#sens-ctl').innerHTML = SENS.map(([k, l, u, st]) => `<label for="s_${k}">${l}<output id="sv_${k}">0</output><input type="range" id="s_${k}" min="${u === '%' ? -20 : -3}" max="${u === '%' ? 20 : 3}" step="${u === '%' ? 1 : 0.25}" value="0"></label>`).join('');
   $$('#sens-ctl input').forEach(el => el.addEventListener('input', render));
   $('#sens-reset').onclick = () => { $$('#sens-ctl input').forEach(e => e.value = 0); render(); };
+  $$('#ps-ctl input, #ps_p').forEach(el => el.addEventListener('input', render));
   $$('.tab').forEach(b => b.onclick = () => go(b.dataset.t));
   $('#load-base').onclick = () => { reviewMode = false; $('#rv-box').hidden = true; loadCase('nb'); };
   $$('[data-review]').forEach(b => b.onclick = () => startReview(b.dataset.review));
