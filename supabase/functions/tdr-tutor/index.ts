@@ -9,6 +9,7 @@
 import Anthropic from "npm:@anthropic-ai/sdk";
 
 const MODEL = Deno.env.get("TUTOR_MODEL") ?? Deno.env.get("GRADER_MODEL") ?? "claude-opus-5-5";
+const FALLBACK_MODEL = Deno.env.get("TUTOR_FALLBACK_MODEL") ?? "claude-opus-4-8";
 const ALLOWED = (Deno.env.get("TUTOR_ALLOWED_ORIGINS") ?? "https://zonetai.github.io,http://localhost:3000")
   .split(",").map((s) => s.trim()).filter(Boolean);
 // 教室裡全班常共用同一個對外 IP，所以主要依學號限流，IP 與全站另設較寬的上限當保險
@@ -106,14 +107,26 @@ Deno.serve(async (req) => {
   if (rateLimited(`ip:${ip}`, PER_IP) || rateLimited("all", TOTAL)) return json({ error: "目前使用人數較多，請稍後再試" }, 429, headers);
 
   try {
-    const response = await client.messages.create({
-      model: MODEL,
+    // Opus 5.5 的安全分類器偶爾會誤判正常的估價問題（stop_reason=refusal）。
+    // 先開伺服器端備援（fallbacks: "default"，依拒答類別自動改由建議模型回答）；
+    // 若仍被拒，再用 FALLBACK_MODEL 直接重試一次。
+    const ask = (model: string, withFallbacks: boolean) => client.beta.messages.create({
+      model,
       max_tokens: 4000,
       system: SYSTEM,
       output_config: { effort: "low" },
+      ...(withFallbacks ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {}),
       messages,
-    });
-    if (response.stop_reason === "refusal") return json({ error: "模型拒絕回答此內容" }, 422, headers);
+    } as any);
+    let response: any = await ask(MODEL, true);
+    if (response.stop_reason === "refusal") {
+      console.error(`refusal sid=${sid} model=${response.model} category=${response.stop_details?.category ?? "-"}`);
+      response = await ask(FALLBACK_MODEL, false);
+      if (response.stop_reason === "refusal") {
+        console.error(`refusal again sid=${sid} model=${response.model} category=${response.stop_details?.category ?? "-"}`);
+        return json({ error: "模型拒絕回答此內容（請改寫提問或稍後再試）" }, 422, headers);
+      }
+    }
     let text = "";
     for (const block of response.content) if (block.type === "text") text += block.text;
     text = text.trim();
