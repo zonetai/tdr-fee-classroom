@@ -1050,14 +1050,19 @@ function qkRender() {
 }
 document.addEventListener('DOMContentLoaded', () => { qkBuild(); qsBuild(); qkFill(); qkRender(); });
 
-/* Excel 交換碼：ZT1|city=..|land=..|in=..|far=後/前|w=..|A=樓上面積,樓上均價,地面面積,地面均價,車位數,車位均價,營造,總登記,設計%,廣銷%,管理%,稅捐%,R%,i%,年期,地上,地下,開挖%[,比較法]|B=… */
+/* Excel 交換碼：ZT1|city=..|land=..|in=..|far=後/前|w=..|[bcr=後/前|]A=樓上面積,樓上均價,地面面積,地面均價,車位數,車位均價,營造,總登記,設計%,廣銷%,管理%,稅捐%,R%,i%,年期,地上,地下,開挖%[,比較法]|B=… */
 function parseCode(t) {
   t = (t || '').trim().replace(/^"|"$/g, ''); if (!t.startsWith('ZT1|')) throw new Error('交換碼要以 ZT1| 開頭');
   const kv = {}; t.split('|').slice(1).forEach(p => { const i = p.indexOf('='); if (i > 0) kv[p.slice(0, i)] = p.slice(i + 1); });
   const keys = ['resArea', 'resPrice', 'shopArea', 'shopPrice', 'parkN', 'parkPrice', 'cost', 'regArea', 'design', 'adv', 'mgmt', 'tax', 'R', 'i', 'years', 'floorsUp', 'floorsDown', 'digRate', 'cmp'];
-  const sc = v => { const n = (v || '').split(',').map(Number); if (n.length < 18 || n.slice(0, 18).some(isNaN)) throw new Error('情境欄位不足或不是數字'); const o = { bcr: 50 }; keys.forEach((k, j) => o[k] = n[j] || 0); return o; };
+  /* 交換碼本身沒有建蔽率欄。115.12.16 起：有 bcr=後/前 就照用；沒有時依土地面積比對課程案件（如 G3 為 40%），都對不到才暫用 50% 並提醒自行改。 */
+  const land = +kv.land, hit = Object.keys(CASES).find(k => Math.abs(CASES[k].landM2 - land) < 1);
+  let [ba, bb] = (kv.bcr || '').split('/').map(Number), bcrSrc = 'code';
+  if (!(ba > 0)) { ba = hit ? CASES[hit].aft.bcr : 50; bcrSrc = hit ? hit : 'default'; }
+  if (!(bb > 0)) bb = ba;
+  const sc = (v, b) => { const n = (v || '').split(',').map(Number); if (n.length < 18 || n.slice(0, 18).some(isNaN)) throw new Error('情境欄位不足或不是數字'); const o = { bcr: b }; keys.forEach((k, j) => o[k] = n[j] || 0); return o; };
   const [fa, fb] = (kv.far || '0/0').split('/').map(Number);
-  return { name: 'Excel 匯入案件', key: '', city: RULES[kv.city] ? kv.city : 'tpe', landM2: +kv.land, inM2: +kv.in, farLegal: 0, farBef: fb, farAft: fa, legalPark: 0, wLand: kv.w ? +kv.w : 100, aft: sc(kv.A), bef: sc(kv.B) };
+  return { name: 'Excel 匯入案件', key: '', bcrSrc, city: RULES[kv.city] ? kv.city : 'tpe', landM2: land, inM2: +kv.in, farLegal: 0, farBef: fb, farAft: fa, legalPark: 0, wLand: kv.w ? +kv.w : 100, aft: sc(kv.A, ba), bef: sc(kv.B, bb) };
 }
 function caseFromUrl() {
   const q = new URLSearchParams(location.search), h = (location.hash || '').slice(1);
@@ -1066,7 +1071,7 @@ function caseFromUrl() {
 }
 function initStart() {
   $('#case-pick').onchange = e => { const k = e.target.value; if (!k) return; reviewMode = false; $('#rv-box').hidden = true; loadCase(k); history.replaceState(null, '', '?case=' + k + location.hash); $('#start-msg').textContent = '已載入：' + CASES[k].name + (/^g[1-7]$/.test(k) ? '（只帶入容移後量體；容移前、放寬前、增額前的樓層、開挖率、面積與車位請自行假設，並在參數依據表寫出依據）' : ''); };
-  $('#xcode-go').onclick = () => { try { state = parseCode($('#xcode').value); hintLv = {}; save(); fillForm(); render(); if (window.renderHome) renderHome(); $('#start-msg').textContent = '匯入成功。代金與 Excel 若不同，先看「土開法權重」與比較法單價是否一致。'; }
+  $('#xcode-go').onclick = () => { try { state = parseCode($('#xcode').value); hintLv = {}; save(); fillForm(); render(); if (window.renderHome) renderHome(); const bs = state.bcrSrc, bn = state.aft.bcr; $('#start-msg').textContent = '匯入成功。代金與 Excel 若不同，先看「土開法權重」與比較法單價是否一致。' + (bs === 'default' ? '交換碼沒有建蔽率，暫以 50% 帶入，請在下方「實設建蔽率」改成本案數字。' : bs === 'code' ? '' : `交換碼沒有建蔽率，已依土地面積對到課程案件，以 ${bn}% 帶入。`); }
     catch (e) { $('#start-msg').textContent = '匯入失敗：' + e.message; } };
   $('#share').onclick = async () => { const u = location.origin + location.pathname + (state.key ? '?case=' + state.key : ''); try { await navigator.clipboard.writeText(u); $('#start-msg').textContent = '已複製：' + u; } catch (e) { $('#start-msg').textContent = u; } };
   $('#pick-nb').onclick = () => { reviewMode = false; $('#rv-box').hidden = true; loadCase('nb'); $('#start-msg').textContent = '已載入：' + CASES.nb.name; };
