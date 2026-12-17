@@ -419,7 +419,7 @@ const RULES = {
     reviewNote: '有都更、都審、開放空間、工業區立體化審查者，依表於土地開發年期或建物工期加計審查期間',
     digCut: 10, caseAgeYears: null, priceDate: '申請估價收件日', // 115.4 版未訂屋齡年限，二、3 只建議盡量不採預售案例
     smallScalePing: 2500,
-    src: { years: '新北市115年4月版注意事項 一、(三)1', ratio: '新北市115年4月版注意事項 四、1', small: '新北市115年4月版注意事項 一、(一)4', fund: '新北市115年4月版注意事項 一、(四)1', profit: '新北市範本利潤率表；新北市115年4月版注意事項 一、(四)7', work: '新北市115年4月版注意事項 一、(三)2', same: '新北市115年4月版注意事項 一、(四)4、5' }
+    src: { years: '新北市115年4月版注意事項 一、(三)1', ratio: '新北市115年4月版注意事項 四、1', dig: '新北市115年4月版注意事項 一、(二)1', top: '新北市115年4月版注意事項 一、(二)2', result: '新北市115年4月版注意事項 一、(四)3', ind: '新北市115年4月版注意事項 一、(四)4', cost: '新北市115年4月版注意事項 一、(四)5', price: '新北市115年4月版注意事項 一、(四)3；二、16(2)', small: '新北市115年4月版注意事項 一、(一)4', fund: '新北市115年4月版注意事項 一、(四)1', profit: '新北市範本利潤率表；新北市115年4月版注意事項 一、(四)7', work: '新北市115年4月版注意事項 一、(三)2', same: '新北市115年4月版注意事項 一、(四)4、5' }
   },
   tch: { name: '臺中市', ver: '臺中市容積代金相關規定【版本待查證】；本工具僅作雙情境一致性檢核', ratioDecimals: () => 2, profit: null, profitOver5: '', reviewInYears: false,
     reviewNote: '臺中市審議期間處理方式【待查證】', digCut: null, caseAgeYears: 5, priceDate: '依委託', src: { years: '臺中市規定【待查證】', ratio: '臺中市規定【待查證】' } },
@@ -462,7 +462,7 @@ function profitBand(city, years) {
 }
 
 function check(c) {
-  const r = calc(c), R = RULES[c.city], A = c.aft, B = c.bef, out = [];
+  const r = calc(c), R = RULES[c.city], A = c.aft, B = c.bef, out = [], NT = c.city === 'ntpc';
   const add = (id, level, title, h1, h2, h3, src) => out.push({ id, level, title, h: [h1, h2, h3], src });
   const fmt = (x, d = 2) => Number(x).toFixed(d);
 
@@ -475,28 +475,37 @@ function check(c) {
     '先檢查容移前的銷售面積是否由容移後銷坪比反推，再看免計容積（梯廳、陽臺、機電）在兩情境的比例是否同一套假設。', R.src.ratio);
 
   // 2 建蔽率一致
-  add('bcr', A.bcr !== B.bcr ? 'warn' : 'ok', `實設建蔽率：容移後 ${A.bcr}%／容移前 ${B.bcr}%`,
+  if (NT) add('bcr', A.bcr !== B.bcr ? 'warn' : 'ok', `實設建蔽率：容移後 ${A.bcr}%／容移前 ${B.bcr}%`,
+    '看兩情境的地面層規劃。', '新北注意事項沒有建蔽率的明文，但規定容移前容積由頂層遞減；容移後頂層有樓中樓、公共設施等特殊規劃時，可由次頂層開始遞減。從上往下削，建蔽率自然不變。',
+    '建蔽率改了，代表不是削頂而是重新設計。頂層若從次頂層開始削，要在報告書寫明原因；容移前頂層還要檢討免計容積，頂層露台除原有規劃依比例縮放外不另計價（一、(二)3）。', R.src.top);
+  else add('bcr', A.bcr !== B.bcr ? 'warn' : 'ok', `實設建蔽率：容移後 ${A.bcr}%／容移前 ${B.bcr}%`,
     '看兩情境的地面層規劃。', '容移前後應維持一致之實設建蔽率，減少之容積由頂層依次遞減。',
     '容移前情境不是重新設計一棟樓，而是把容移後方案「削頂」。建蔽率改了，等於換了一個產品。', '臺北市審議原則自主檢核表「一致性原則」');
 
   // 3 樓層
   add('floors', B.floorsUp > A.floorsUp ? 'warn' : (B.floorsUp === A.floorsUp ? 'note' : 'ok'), `地上樓層：容移後 ${A.floorsUp}F／容移前 ${B.floorsUp}F`,
-    '移入容積去了哪裡？', '建蔽率相同時，移入容積應反映為樓層數增加。', '若樓層沒變，請說明移入容積如何消化（單層面積變大即建蔽率不一致）。', '臺北市範本「開發量體及產品規劃」');
+    '移入容積去了哪裡？', '建蔽率相同時，移入容積應反映為樓層數增加。', '若樓層沒變，請說明移入容積如何消化（單層面積變大即建蔽率不一致）。', NT ? R.src.top : '臺北市範本「開發量體及產品規劃」');
 
   // 4 地下室
   const cutFloors = A.floorsDown - B.floorsDown, cut = A.digRate ? (A.digRate - B.digRate) / A.digRate * 100 : 0;
   let lv = 'ok', h2 = '';
-  if (cutFloors > 0 && Math.abs(A.digRate - B.digRate) > 0.1) { lv = 'warn'; h2 = '已減少地下樓層，原則上應維持與容移後相同之開挖率。'; }
+  if (NT) {
+    const chg = A.digRate ? Math.abs(A.digRate - B.digRate) / A.digRate * 100 : 0;
+    if (cutFloors < 0) { lv = 'warn'; h2 = '容移前地下樓層比容移後多，方向相反。'; }
+    else if (chg > 10) { lv = 'warn'; h2 = `開挖率${B.digRate > A.digRate ? '增加' : '減少'} ${fmt(chg,1)}%，超過新北「酌予增加或減少原設計開挖率 10% 為原則」。`; }
+    else h2 = `新北可酌予增加或減少原設計開挖率 10% 為原則（本案${cutFloors > 0 ? '減 ' + cutFloors + ' 層、' : ''}開挖率變動 ${fmt(chg,1)}%）。新北沒有臺北「減層者開挖率不變」的規定。`;
+  }
+  else if (cutFloors > 0 && Math.abs(A.digRate - B.digRate) > 0.1) { lv = 'warn'; h2 = '已減少地下樓層，原則上應維持與容移後相同之開挖率。'; }
   else if (cutFloors === 0 && R.digCut && cut > R.digCut) { lv = 'warn'; h2 = `開挖率縮減 ${fmt(cut,1)}%，超過容移後開挖率之 ${R.digCut}%（例：70% 不宜低於 63%），超過時以刪減一層為原則。`; }
   else if (cutFloors < 0 || cut < 0) { lv = 'warn'; h2 = '容移前地下室規模大於容移後，方向相反。'; }
   else h2 = cutFloors > 0 ? '減層且開挖率一致，符合原則。' : `開挖率縮減 ${fmt(cut,1)}%。`;
   add('dig', lv, `地下室：容移後 B${A.floorsDown}、${A.digRate}%／容移前 B${B.floorsDown}、${B.digRate}%`,
-    '容移前的地下室是「減層」還是「縮開挖率」？兩者只能擇一為主。', h2,
-    '回到銷坪比：地下室的調整是為了讓容移前銷坪比與容移後一致，並同時檢視容移前車位銷售面積是否合理。', R.src.dig || RULES.tpe.src.dig);
+    NT ? '容移前的地下室怎麼調？新北允許減層，也允許增減開挖率。' : '容移前的地下室是「減層」還是「縮開挖率」？兩者只能擇一為主。', h2,
+    NT ? '增減開挖率都要回頭檢查單層車道、車位配置、車公分攤、車位面積與車戶比是否合理。注意事項沒有寫 10% 是相對值還是百分點，本工具以相對值（70% × 90% ＝ 63%）判斷，報告書請寫明採哪一種。' : '回到銷坪比：地下室的調整是為了讓容移前銷坪比與容移後一致，並同時檢視容移前車位銷售面積是否合理。', R.src.dig || RULES.tpe.src.dig);
 
   // 5 車位
   if (c.legalPark > 0) add('park', B.parkN < c.legalPark ? 'warn' : 'ok', `容移前車位 ${B.parkN} 個／法定 ${c.legalPark} 個`,
-    '容移前的車位數從哪裡來？', '容移前應至少滿足法定車位，滿足後之剩餘空間視為增設車位。', '法定車位隨容移前樓地板面積重算，不是直接沿用容移後的數字。', RULES.tpe.src.dig);
+    '容移前的車位數從哪裡來？', '容移前應至少滿足法定車位，滿足後之剩餘空間視為增設車位。', '法定車位隨容移前樓地板面積重算，不是直接沿用容移後的數字。', NT ? '建築技術規則法定停車位（新北注意事項未另訂；車位配置合理性見一、(二)1）' : RULES.tpe.src.dig);
 
   // 6 利潤率
   for (const [k, s, nm] of [['a', A, '容移後'], ['b', B, '容移前']]) {
@@ -510,28 +519,39 @@ function check(c) {
 
   // 7 開發年期
   add('years', A.years < B.years ? 'warn' : 'ok', `開發年期：容移後 ${A.years} 年／容移前 ${B.years} 年`, '樓層多的那一棟，工期應該比較長還是比較短？', R.reviewNote + '。', R.reviewInYears ? '新北市與臺北市在審議期間的處理相反，引用前先確認案件所在縣市。' : '年期只差在地上、地下樓層數造成的施工月數。', R.src.years);
+  if (NT) { const wk = s => s.floorsDown > 0 ? 4 + 2 * (s.floorsDown - 1) + 1.5 * s.floorsUp + 9 : 0, wa = wk(A), wb = wk(B), std = s => s.floorsUp >= 14 && s.floorsUp <= 24 && s.floorsDown >= 3 && s.floorsDown <= 5;
+    if (wa && wb) add('work', 'note', `新北建議建築工期：容移後 ${fmt(wa,1)} 個月（${fmt(wa/12,2)} 年）／容移前 ${fmt(wb,1)} 個月（${fmt(wb/12,2)} 年）`,
+      '建築工期怎麼推？', '地下開挖 1 層 4 個月、每多 1 層加 2 個月；地上每層 1.5 個月；建照、五大管線、使照、登記交屋等 9 個月。適用總樓層 14~24 層、地下 3~5 層的 RC 一般工法。' + (std(A) && std(B) ? '' : '本案有情境不在 14~24F、B3~B5 範圍內，只供參考。'),
+      'SRC、超高、多幢、深開挖、單層逾 1,500㎡、特殊地質或工法，由估價師敘明理由增減。開發年期與建築工期是兩回事，兩者應略有差異（一、(三)4）；有審議者另依表加計。', R.src.work); }
 
   // 8 間接費率一致與區間
   const names = { design: '規劃設計費', adv: '廣告銷售費', mgmt: '管理費', tax: '稅捐' };
   const diff = Object.keys(names).filter(k => A[k] !== B[k]);
   add('ind_same', diff.length ? 'warn' : 'ok', '間接成本費率一致性' + (diff.length ? `：${diff.map(k => names[k]).join('、')}不一致` : ''),
-    '兩情境的費率欄逐一對照。', '規劃設計費等各項間接成本，容移前後費用率應一致。', '費率不同會把「參數差」混進代金，代金就不再只反映容積差。', '臺北市範本「土地開發分析法-造價成本」原則');
-  const off = Object.keys(names).filter(k => A[k] < RULES.indirect[k][0] || A[k] > RULES.indirect[k][1]);
+    '兩情境的費率欄逐一對照。', '規劃設計費等各項間接成本，容移前後費用率應一致。', '費率不同會把「參數差」混進代金，代金就不再只反映容積差。', NT ? R.src.ind : '臺北市範本「土地開發分析法-造價成本」原則');
+  const IR = NT ? Object.assign({}, RULES.indirect, { adv: [4, 5] }) : RULES.indirect;
+  const off = Object.keys(names).filter(k => A[k] < IR[k][0] || A[k] > IR[k][1]);
   add('ind_range', off.length ? 'note' : 'ok', '間接成本費率區間' + (off.length ? `：${off.map(k => names[k] + A[k] + '%').join('、')}超出常用區間` : ''),
-    '對照四號公報的費率區間。', `常用區間：規劃設計 2~3%、廣告銷售 3~7%、管理費 4~5%、稅捐 0.5~1.2%。`, '超出區間不必然錯，但報告書要有說明。', RULES.indirect.src);
+    NT ? '對照四號公報的費率區間；廣告銷售費改看新北的建議值。' : '對照四號公報的費率區間。', `常用區間：規劃設計 2~3%、廣告銷售 ${NT ? '4~5%（新北建議）' : '3~7%'}、管理費 4~5%、稅捐 0.5~1.2%。`, NT ? '新北廣告銷售費建議按 4~5% 提列，規模或產品特殊得調整；超出時報告書要有說明。' : '超出區間不必然錯，但報告書要有說明。', NT ? RULES.indirect.src + '；廣銷 ' + R.src.ind : RULES.indirect.src);
 
   // 9 造價
   add('cost', B.cost > A.cost ? 'warn' : 'ok', `營造施工費：容移後 ${A.cost.toLocaleString()}／容移前 ${B.cost.toLocaleString()} 元/坪`,
-    '樓層較低的建物，單位造價通常如何？', '營造單價之區間決定方式應一致；容移前樓層較低，造價級距不應高於容移後。', '例外：縮減後樓層落入次一級距時，得參酌該級距臨界值推估。', '臺北市範本「土地開發分析法-造價成本」');
+    '樓層較低的建物，單位造價通常如何？', '營造單價之區間決定方式應一致；容移前樓層較低，造價級距不應高於容移後。', NT ? '新北要求兩情境採同一取值邏輯（都採下限、中間值或上限）；注意公報級距的層數不同（如 11~13 樓 3 層、14~15 樓 2 層）可能造成偏誤。' : '例外：縮減後樓層落入次一級距時，得參酌該級距臨界值推估。', NT ? R.src.cost : '臺北市範本「土地開發分析法-造價成本」');
 
   // 10 售價與成本
   const dp = Math.round(A.resPrice - B.resPrice), dc = Math.round(A.cost - B.cost);
-  add('price', dp < 0 ? 'warn' : (dc > 0 && dp > dc * 1.5 ? 'note' : 'ok'), `住宅均價差 ${dp.toLocaleString()}／造價差 ${dc.toLocaleString()} 元/坪`,
+  if (NT) add('price', dp < 0 || (dc > 0 && dp > dc * 1.5) ? 'note' : 'ok', `住宅均價差 ${dp.toLocaleString()}／造價差 ${dc.toLocaleString()} 元/坪`,
+    '均價為什麼不同？有沒有把總樓層差異算進比準戶？', '新北不強制容移後比準單元價格大於容移前，可視合理性調整；但容移前後除總樓層外建材設備未變，原則上容移前比準戶不考量「總樓層」因素，情況特殊須於報告書說明。',
+    '均價差應來自新增高樓層的樓層別效用。若調了總樓層，要說明是哪一種效用差異（安全梯、消防、高層建築、中繼幫浦、防火避難評定），並比較其敏感度是否與其他調整因子相當（二、16(1)(3)）。', R.src.price);
+  else add('price', dp < 0 ? 'warn' : (dc > 0 && dp > dc * 1.5 ? 'note' : 'ok'), `住宅均價差 ${dp.toLocaleString()}／造價差 ${dc.toLocaleString()} 元/坪`,
     '均價為什麼不同？是樓層效用，還是把造價轉嫁給售價？', '比準戶單價原則上不因總樓層數差異而調整；均價差應來自新增高樓層之樓層別效用。成本增加不等於價值增加。',
     '把容移後新增樓層的效用比加權算一次，看均價差是否對得上。', '114期末考第8題；示範檔「比準戶原則不依總樓層數差異調整」');
 
   // 11 評估結果
-  add('result', r.dS > r.dDirect ? 'ok' : 'warn', `總銷增額 ${Math.round(r.dS).toLocaleString()}／總造價增額 ${Math.round(r.dDirect).toLocaleString()} 元`,
+  if (NT) add('result', r.dS > r.dC ? 'ok' : 'warn', `總銷增額 ${Math.round(r.dS).toLocaleString()}／總成本增額 ${Math.round(r.dC).toLocaleString()} 元`,
+    '多蓋的那幾層，賣得的錢有沒有大於多花的成本？', '新北檢核式：容移後總銷售金額之增幅應大於總成本之增幅（總成本含營造施工費與規劃設計、廣銷、管理、稅捐等間接成本）。',
+    '新北比臺北嚴：臺北比的是總造價，新北比的是總成本。不成立代表移入容積沒有經濟價值，通常是售價或成本其中一邊設錯。', R.src.result);
+  else add('result', r.dS > r.dDirect ? 'ok' : 'warn', `總銷增額 ${Math.round(r.dS).toLocaleString()}／總造價增額 ${Math.round(r.dDirect).toLocaleString()} 元`,
     '多蓋的那幾層，賣得的錢有沒有大於蓋的錢？', '檢核式：〔容移後總銷−容移前總銷〕>〔容移後總造價−容移前總造價〕。', '不成立代表移入容積沒有經濟價值，通常是售價或造價其中一邊設錯。', RULES.tpe.src.result);
 
   // 12 代金方向與比例
